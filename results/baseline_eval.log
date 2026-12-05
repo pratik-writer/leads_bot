@@ -1,0 +1,230 @@
+
+=== baseline (gpt-4o-mini), run 1 of 3
+[1/60] c001  calls=3  6.6s 
+[2/60] c002  calls=4  4.6s 
+[3/60] c003  calls=3  3.5s 
+[4/60] c004  calls=3  3.0s 
+[5/60] c005  calls=3  5.5s 
+[6/60] c006  calls=4  4.9s 
+[7/60] c007  calls=4  4.9s 
+[8/60] c008  calls=4  4.5s 
+[9/60] c009  calls=4  5.2s 
+[10/60] c010  calls=3  3.0s 
+[11/60] c011  calls=3  3.9s 
+[12/60] c012  calls=4  4.4s 
+[13/60] c013  calls=3  3.6s 
+[14/60] c014  calls=4  4.8s 
+[15/60] c015  calls=3  2.7s 
+[16/60] c016  calls=4  7.7s 
+[17/60] c017  calls=4  6.2s 
+[18/60] c018  calls=3  2.9s 
+[19/60] c019  calls=4  5.0s 
+[20/60] c020  calls=4  5.1s 
+[21/60] c021  calls=4  5.5s 
+[22/60] c022  calls=4  5.8s 
+[23/60] c023  calls=4  5.4s 
+[24/60] c024  calls=5  7.7s 
+[25/60] c025  calls=4  4.2s 
+[26/60] c026  calls=4  4.8s 
+[27/60] c027  calls=4  4.7s 
+[28/60] c028  calls=4  5.1s 
+[29/60] c029  calls=5  12.8s 
+[30/60] c030  calls=4  6.5s 
+[31/60] c031  calls=4  5.4s 
+[32/60] c032  calls=5  7.6s 
+[33/60] c033  calls=4  5.4s 
+[34/60] c034  calls=4  5.3s 
+[35/60] c035  calls=4  5.3s 
+[36/60] c036  calls=4  5.4s 
+[37/60] c037  calls=4  4.3s 
+[38/60] c038  calls=5  6.8s 
+[39/60] c039  calls=5  6.6s 
+[40/60] c040  calls=4  4.7s 
+[41/60] c041  calls=4  4.8s 
+[42/60] c042  calls=4  4.6s 
+[43/60] c043  calls=5  11.3s 
+[44/60] c044  calls=4  4.4s 
+[45/60] c045  calls=4  5.2s 
+[46/60] c046  calls=4  4.7s 
+[47/60] c047  calls=4  3.8s 
+[48/60] c048  calls=4  4.6s 
+[49/60] c049  calls=5  6.1s 
+[50/60] c050  calls=4  4.9s 
+[51/60] c051  calls=4  3.7s 
+[52/60] c052  calls=4  4.2s 
+[53/60] c053  calls=4  4.7s 
+[54/60] c054  calls=4  4.8s 
+[55/60] c055  calls=5  9.8s 
+[56/60] c056  calls=4  6.7s 
+[57/60] c057  calls=4  4.9s 
+[58/60] c058  calls=5  7.2s 
+[59/60] c059  calls=4  4.9s 
+[60/60] c060  calls=4  4.1s 
+Judging run 1 ...
+Saved /home/prat_/Downloads/se7en/leads_bot/results/baseline_run1_outputs.jsonl
+
+=== baseline (gpt-4o-mini), run 2 of 3
+[1/60] c001  calls=4  4.7s 
+[2/60] c002  calls=3  3.2s 
+[3/60] c003  calls=4  5.5s 
+[4/60] c004  calls=3  2.7s 
+[5/60] c005  calls=3  3.3s 
+[6/60] c006  calls=4  5.4s 
+[7/60] c007  calls=4  4.5s 
+[8/60] c008  calls=4  4.4s 
+[9/60] c009  calls=4  4.7s 
+[10/60] c010  calls=4  4.2s 
+[11/60] c011  calls=3  2.7s 
+[12/60] c012  calls=4  4.1s 
+[13/60] c013  calls=3  3.3s 
+[14/60] c014  calls=3  3.1s 
+[15/60] c015  calls=4  4.0s 
+[16/60] c016  calls=4  5.3s 
+[17/60] c017  calls=4  6.1s 
+[18/60] c018  calls=3  2.8s 
+[19/60] c019  calls=4  4.3s 
+[20/60] c020  calls=4  4.9s 
+[21/60] c021  calls=4  5.1s 
+[22/60] c022  calls=5  8.8s 
+[23/60] c023  calls=4  3.9s 
+[24/60] c024  calls=5  7.0s 
+[25/60] c025  calls=4  4.6s 
+[26/60] c026  calls=4  4.6s 
+[27/60] c027  calls=4  4.3s 
+[28/60] c028  calls=4  4.9s 
+[29/60] c029  calls=5  8.8s 
+[30/60] c030  calls=4  4.3s 
+[31/60] c031  calls=4  4.6s 
+[32/60] c032  calls=5  7.3s 
+[33/60] c033  calls=4  4.7s 
+[34/60] c034  calls=4  4.6s 
+[35/60] c035  calls=4  5.2s 
+[36/60] c036  calls=4  5.4s 
+[37/60] c037  calls=4  4.2s 
+[38/60] c038  calls=4  5.0s 
+[39/60] c039  calls=5  7.4s 
+[40/60] c040  calls=4  4.3s 
+[41/60] c041  calls=5  7.2s 
+[42/60] c042  calls=4  4.4s 
+[43/60] c043  calls=5  8.6s 
+[44/60] c044  calls=4  4.2s 
+[45/60] c045  calls=4  4.5s 
+[46/60] c046  calls=4  4.6s 
+[47/60] c047  calls=4  3.9s 
+[48/60] c048  calls=5  7.7s 
+[49/60] c049  calls=5  7.0s 
+[50/60] c050  calls=5  7.4s 
+[51/60] c051  calls=4  4.3s 
+[52/60] c052  calls=4  4.9s 
+[53/60] c053  calls=4  5.0s 
+[54/60] c054  calls=4  4.3s 
+[55/60] c055  calls=5  9.8s 
+[56/60] c056  calls=4  4.3s 
+[57/60] c057  calls=5  9.5s 
+[58/60] c058  calls=4  5.6s 
+[59/60] c059  calls=5  7.2s 
+[60/60] c060  calls=4  4.2s 
+Saved /home/prat_/Downloads/se7en/leads_bot/results/baseline_run2_outputs.jsonl
+
+=== baseline (gpt-4o-mini), run 3 of 3
+[1/60] c001  calls=4  4.8s 
+[2/60] c002  calls=4  4.4s 
+[3/60] c003  calls=3  3.3s 
+[4/60] c004  calls=3  3.2s 
+[5/60] c005  calls=3  2.9s 
+[6/60] c006  calls=3  3.3s 
+[7/60] c007  calls=4  4.3s 
+[8/60] c008  calls=4  5.3s 
+[9/60] c009  calls=4  5.9s 
+[10/60] c010  calls=3  2.8s 
+[11/60] c011  calls=3  3.1s 
+[12/60] c012  calls=4  4.5s 
+[13/60] c013  calls=3  2.9s 
+[14/60] c014  calls=3  3.5s 
+[15/60] c015  calls=3  2.6s 
+[16/60] c016  calls=4  5.8s 
+[17/60] c017  calls=4  5.9s 
+[18/60] c018  calls=4  5.0s 
+[19/60] c019  calls=3  4.2s 
+[20/60] c020  calls=4  5.5s 
+[21/60] c021  calls=4  6.5s 
+[22/60] c022  calls=4  5.8s 
+[23/60] c023  calls=4  5.2s 
+[24/60] c024  calls=5  6.0s 
+[25/60] c025  calls=4  4.9s 
+[26/60] c026  calls=4  4.8s 
+[27/60] c027  calls=4  4.3s 
+[28/60] c028  calls=4  4.9s 
+[29/60] c029  calls=5  11.1s 
+[30/60] c030  calls=4  4.4s 
+[31/60] c031  calls=4  4.6s 
+[32/60] c032  calls=5  8.2s 
+[33/60] c033  calls=4  4.3s 
+[34/60] c034  calls=4  5.0s 
+[35/60] c035  calls=4  5.2s 
+[36/60] c036  calls=5  7.6s 
+[37/60] c037  calls=4  5.2s 
+[38/60] c038  calls=4  4.2s 
+[39/60] c039  calls=5  7.5s 
+[40/60] c040  calls=4  4.0s 
+[41/60] c041  calls=4  5.4s 
+[42/60] c042  calls=4  4.0s 
+[43/60] c043  calls=5  9.8s 
+[44/60] c044  calls=4  4.4s 
+[45/60] c045  calls=4  4.5s 
+[46/60] c046  calls=4  4.4s 
+[47/60] c047  calls=4  3.9s 
+[48/60] c048  calls=4  3.8s 
+[49/60] c049  calls=5  6.9s 
+[50/60] c050  calls=4  5.9s 
+[51/60] c051  calls=4  3.8s 
+[52/60] c052  calls=4  5.6s 
+[53/60] c053  calls=5  5.8s 
+[54/60] c054  calls=4  4.6s 
+[55/60] c055  calls=5  6.8s 
+[56/60] c056  calls=4  3.8s 
+[57/60] c057  calls=5  7.8s 
+[58/60] c058  calls=5  6.9s 
+[59/60] c059  calls=4  4.7s 
+[60/60] c060  calls=4  4.1s 
+Saved /home/prat_/Downloads/se7en/leads_bot/results/baseline_run3_outputs.jsonl
+
+baseline, original labels
+                                     run 1     run 2     run 3
+  name precision %                   100.0     100.0         -
+  name recall %                       14.3      28.6       0.0
+  phone precision %                    0.0      66.7         -
+  phone recall %                       0.0      28.6       0.0
+  branch precision %                 100.0     100.0     100.0
+  branch recall %                      7.1      28.6       7.1
+  correct refusal %                   38.5      30.8      46.2
+  wrong refusal (answerable) %         7.3       7.3       7.3
+  script match %                      75.0      75.0      75.0
+  romanized script match %             0.0       0.0       0.0
+  prices supported %                  75.0      72.2      70.0
+  grounded (judge) %                  70.0         -         -
+  calls / message                      4.0       4.1      4.02
+  cost / message $                0.000307   0.00032   0.00031
+  latency mean s                      5.34      5.18      5.06
+  latency p95 s                       7.66     8.789     7.805
+
+baseline, corrected labels
+                                     run 1     run 2     run 3
+  name precision %                   100.0     100.0         -
+  name recall %                       14.3      28.6       0.0
+  phone precision %                    0.0      66.7         -
+  phone recall %                       0.0      33.3       0.0
+  branch precision %                 100.0     100.0     100.0
+  branch recall %                      7.1      28.6       7.1
+  correct refusal %                   42.9      35.7      50.0
+  wrong refusal (answerable) %         5.0       5.0       5.0
+  script match %                      75.0      75.0      75.0
+  romanized script match %             0.0       0.0       0.0
+  prices supported %                  75.0      72.2      70.0
+  grounded (judge) %                  70.0         -         -
+  calls / message                      4.0       4.1      4.02
+  cost / message $                0.000307   0.00032   0.00031
+  latency mean s                      5.34      5.18      5.06
+  latency p95 s                       7.66     8.789     7.805
+
+Saved /home/prat_/Downloads/se7en/leads_bot/results/baseline_scores.json

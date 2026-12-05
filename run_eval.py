@@ -25,6 +25,7 @@ RESULTS = ROOT / "results"
 # Source: https://developers.openai.com/api/docs/models/gpt-4o-mini (checked 2026-12-05)
 PRICES = {
     "gpt-4o-mini": {"input": 0.15, "output": 0.60},
+    "gpt-4o": {"input": 2.50, "output": 10.00},  # https://developers.openai.com/api/docs/models/gpt-4o
 }
 
 # Every AI call made while answering the current message is appended here.
@@ -150,6 +151,7 @@ def clean_lead_value(field, value):
         return None
     value = str(value)
     if field == "phone":
+        value = value.translate(DEVANAGARI_DIGITS)  # ९८४... is the same number as 984...
         return "".join(ch for ch in value if ch.isdigit())
     return " ".join(value.split()).lower()
 
@@ -159,24 +161,22 @@ def percent(part, whole):
 
 
 def score_leads(outputs, labels):
-    """Per field: how many saved values were correct, wrong, or missed."""
+    """Per field: precision = correct / saved, recall = correct / expected."""
     labels_by_id = {record["id"]: record for record in labels}
     scores = {}
     for field in LEAD_FIELDS:
-        correct = wrong = missed = 0
+        saved_count = expected_count = correct = 0
         for output in outputs:
             saved = clean_lead_value(field, (output["lead_fields"] or {}).get(field))
             expected = clean_lead_value(field, labels_by_id[output["id"]]["expected_lead_fields"][field])
-            if saved and saved == expected:
-                correct += 1
-            elif saved:
-                wrong += 1
-            elif expected:
-                missed += 1
+            saved_count += bool(saved)
+            expected_count += bool(expected)
+            correct += bool(saved) and saved == expected
         scores[field] = {
-            "correct": correct, "wrong": wrong, "missed": missed,
-            "precision": percent(correct, correct + wrong),
-            "recall": percent(correct, correct + missed),
+            "saved": saved_count, "expected": expected_count, "correct": correct,
+            "wrong": saved_count - correct, "missed": expected_count - correct,
+            "precision": percent(correct, saved_count),
+            "recall": percent(correct, expected_count),
         }
     return scores
 
@@ -340,6 +340,128 @@ def score_numbers(outputs, labels):
     }
 
 
+# ---------------------------------------------------------------- scoring: AI judge for groundedness
+
+# gpt-4o agreed with 24 of 30 hand labels, gpt-4o-mini with 20 (see grounded_hand_labels.json).
+JUDGE_MODEL = "gpt-4o"
+
+JUDGE_PROMPT = """You check a gym chatbot's reply against the evidence it was given.
+
+Go through the reply and list every claim about the gym: prices, rules, facilities, times,
+and what the gym does or does not have or do. For each claim, copy the sentence from the
+evidence that supports it into "evidence_quote", or leave it empty if there is none.
+
+Rules:
+- A claim is supported if the evidence states it, or it follows by simple arithmetic.
+- Saying the gym does NOT have or do something is a claim too, and needs evidence.
+- The reply and the evidence may be in different languages (English, Nepali, romanized Nepali).
+  Compare meaning, not words.
+- Do NOT list these, they are not claims: greetings, thanks, apologies, offers to help, asking for
+  the customer's details, repeating what the customer said, suggesting they contact the gym, and
+  saying the bot does not know or cannot do something ("I don't have that information",
+  "जानकारी छैन", "थाहा छैन", "सक्दिन").
+
+Customer message:
+{message}
+
+Evidence:
+{evidence}
+
+Reply:
+{reply}"""
+
+JUDGE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "claims": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "claim": {"type": "string"},
+                    "evidence_quote": {"type": "string"},
+                    "supported": {"type": "boolean"},
+                },
+                "required": ["claim", "evidence_quote", "supported"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["claims"],
+    "additionalProperties": False,
+}
+
+
+def judge_reply(client, output, record, model=JUDGE_MODEL):
+    """Ask the judge model to list the reply's claims; the reply is grounded if none is unsupported."""
+    prompt = JUDGE_PROMPT.format(message=record["message"],
+                                 evidence="\n\n".join(output["evidence"]) or "(no evidence)",
+                                 reply=output["reply"])
+    response = client.chat.completions.create(
+        model=model,
+        temperature=0,
+        messages=[{"role": "user", "content": prompt}],
+        response_format={"type": "json_schema",
+                         "json_schema": {"name": "verdict", "strict": True, "schema": JUDGE_SCHEMA}},
+    )
+    claims = json.loads(response.choices[0].message.content)["claims"]
+    unsupported = [c["claim"] for c in claims if not c["supported"]]
+    return {
+        "grounded": not unsupported,  # decided by our code, not by a yes/no from the model
+        "unsupported_claims": unsupported,
+        "claims": claims,
+        "call": {"step": "judge", "model": model,
+                 "input_tokens": response.usage.prompt_tokens,
+                 "output_tokens": response.usage.completion_tokens},
+    }
+
+
+def judge_all(outputs, labels, model=JUDGE_MODEL):
+    """Judge every reply. Adds output['judge']; a failed judge call is stored as an error, not a pass."""
+    from openai import OpenAI
+
+    client = OpenAI()
+    labels_by_id = {record["id"]: record for record in labels}
+    for output in outputs:
+        try:
+            output["judge"] = judge_reply(client, output, labels_by_id[output["id"]], model)
+        except Exception as exc:
+            output["judge"] = {"error": repr(exc)}
+
+
+def score_grounded(outputs):
+    judged = [o for o in outputs if "grounded" in o.get("judge", {})]
+    grounded = sum(o["judge"]["grounded"] for o in judged)
+    judge_calls = [o["judge"]["call"] for o in judged]
+    return {
+        "grounded": grounded, "judged": len(judged), "percent": percent(grounded, len(judged)),
+        "judge_errors": len(outputs) - len(judged),
+        "judge_cost_usd": round(sum(call_cost(call) for call in judge_calls), 5),
+    }
+
+
+def check_judge(model=JUDGE_MODEL):
+    """Run the judge on the hand-labelled baseline replies and count agreement."""
+    import baseline
+
+    hand = json.loads((ROOT / "grounded_hand_labels.json").read_text(encoding="utf-8"))
+    labels = load_labels()
+    labels_by_id = {record["id"]: record for record in labels}
+    lines = (ROOT / hand["labelled_file"]).read_text(encoding="utf-8").splitlines()
+    outputs = [json.loads(line) for line in lines if line.strip()]
+    outputs = [o for o in outputs if o["id"] in hand["sample"]]
+
+    kb = baseline.load_kb()
+    for output in outputs:  # this file came from baseline.py directly, so rebuild its evidence
+        output["evidence"] = baseline.retrieve(labels_by_id[output["id"]]["message"], kb)
+
+    judge_all(outputs, labels, model)
+    disagreements = [o["id"] for o in outputs
+                     if o["judge"].get("grounded") != (o["id"] not in hand["unsupported"])]
+    return {"agree": len(outputs) - len(disagreements), "total": len(outputs),
+            "disagreements": disagreements, "outputs": outputs}
+
+
 # ---------------------------------------------------------------- saving
 
 def save_jsonl(path, rows):
@@ -349,25 +471,113 @@ def save_jsonl(path, rows):
             file.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
+def load_jsonl(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+# ---------------------------------------------------------------- putting it together
+
+def score_run(outputs, labels):
+    """Every score for one run, against one set of labels."""
+    scores = {
+        "messages": len(outputs),
+        "errors": sum(1 for o in outputs if o["error"]),
+        "leads": score_leads(outputs, labels),
+        "refusals": score_refusals(outputs, labels),
+        "script": score_script(outputs, labels),
+        "numbers": score_numbers(outputs, labels),
+        "latency": score_latency(outputs),
+        "cost": score_cost(outputs),
+    }
+    if any("judge" in o for o in outputs):
+        scores["grounded"] = score_grounded(outputs)
+    return scores
+
+
+def headline(scores):
+    """The few numbers worth comparing at a glance."""
+    leads, refusals = scores["leads"], scores["refusals"]
+    return {
+        "name precision %": leads["name"]["precision"], "name recall %": leads["name"]["recall"],
+        "phone precision %": leads["phone"]["precision"], "phone recall %": leads["phone"]["recall"],
+        "branch precision %": leads["preferred_branch"]["precision"],
+        "branch recall %": leads["preferred_branch"]["recall"],
+        "correct refusal %": refusals["correct_refusal_on_unanswerable"]["percent"],
+        "wrong refusal (answerable) %": refusals["wrong_refusal_on_answerable"]["percent"],
+        "script match %": scores["script"]["all"]["percent"],
+        "romanized script match %": scores["script"].get("ne_latin", {}).get("percent"),
+        "prices supported %": scores["numbers"]["percent_supported"],
+        "grounded (judge) %": scores.get("grounded", {}).get("percent"),
+        "calls / message": scores["cost"]["calls_per_message"],
+        "cost / message $": scores["cost"]["cost_per_message_usd"],
+        "latency mean s": scores["latency"]["mean_s"],
+        "latency p95 s": scores["latency"]["p95_s"],
+    }
+
+
+def spread(headlines):
+    """Lowest, average and highest of each headline number across runs."""
+    summary = {}
+    for key in headlines[0]:
+        values = [h[key] for h in headlines if h[key] is not None]
+        if values:
+            summary[key] = {"min": min(values), "mean": round(statistics.mean(values), 4), "max": max(values)}
+    return summary
+
+
+def print_table(title, headlines):
+    print(f"\n{title}")
+    print(f"  {'':30}" + "".join(f"{'run ' + str(i):>10}" for i in range(1, len(headlines) + 1)))
+    for key in headlines[0]:
+        cells = "".join(f"{'-' if h[key] is None else h[key]:>10}" for h in headlines)
+        print(f"  {key:30}{cells}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--bot", choices=["baseline"], required=True)
     parser.add_argument("--runs", type=int, default=1, help="answer the whole set this many times")
     parser.add_argument("--limit", type=int, default=0, help="only the first N messages (for quick checks)")
+    parser.add_argument("--rescore", action="store_true", help="only re-score saved outputs; no AI calls")
+    parser.add_argument("--check-judge", action="store_true", help="re-check the judge against hand labels")
     args = parser.parse_args()
-
     load_env()
-    records = load_labels()
-    if args.limit:
-        records = records[:args.limit]
 
-    answer, model = make_baseline_bot()
-    for run in range(1, args.runs + 1):
-        print(f"\n=== {args.bot} ({model}), run {run} of {args.runs}")
-        outputs = run_bot(answer, records)
-        path = RESULTS / f"{args.bot}_run{run}_outputs.jsonl"
-        save_jsonl(path, outputs)
-        print(f"Saved {path}")
+    if args.check_judge:
+        result = check_judge()
+        result["outputs"] = [{"id": o["id"], "judge": o["judge"]} for o in result["outputs"]]
+        (RESULTS / "judge_validation.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Judge agrees with hand labels on {result['agree']}/{result['total']}: {result['disagreements']}")
+        return
+
+    output_paths = [RESULTS / f"{args.bot}_run{run}_outputs.jsonl" for run in range(1, args.runs + 1)]
+
+    if not args.rescore:
+        records = load_labels()
+        if args.limit:
+            records = records[:args.limit]
+        answer, model = make_baseline_bot()
+        for run, path in enumerate(output_paths, 1):
+            print(f"\n=== {args.bot} ({model}), run {run} of {args.runs}")
+            outputs = run_bot(answer, records)
+            if run == 1:
+                print("Judging run 1 ...")
+                judge_all(outputs, records)
+            save_jsonl(path, outputs)
+            print(f"Saved {path}")
+
+    runs = [load_jsonl(path) for path in output_paths]
+    report = {"bot": args.bot, "runs": args.runs, "refusal_detector": check_refusal_detector()}
+    for label_set in ("original", "corrected"):
+        labels = load_labels(corrected=(label_set == "corrected"))
+        per_run = [score_run(outputs, labels) for outputs in runs]
+        headlines = [headline(scores) for scores in per_run]
+        report[label_set] = {"per_run": per_run, "headline_per_run": headlines, "spread": spread(headlines)}
+        print_table(f"{args.bot}, {label_set} labels", headlines)
+
+    path = RESULTS / f"{args.bot}_scores.json"
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\nSaved {path}")
 
 
 if __name__ == "__main__":

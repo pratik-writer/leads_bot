@@ -1,0 +1,40 @@
+
+baseline, original labels
+                                     run 1     run 2     run 3
+  name precision %                   100.0     100.0         -
+  name recall %                       14.3      28.6       0.0
+  phone precision %                   25.0      66.7         -
+  phone recall %                      12.5      25.0       0.0
+  branch precision %                 100.0     100.0     100.0
+  branch recall %                      7.1      28.6       7.1
+  correct refusal %                   38.5      30.8      46.2
+  wrong refusal (answerable) %         7.3       7.3       7.3
+  script match %                      75.0      75.0      75.0
+  romanized script match %             0.0       0.0       0.0
+  prices supported %                  75.0      72.2      70.0
+  grounded (judge) %                  70.0         -         -
+  calls / message                      4.0       4.1      4.02
+  cost / message $                0.000307   0.00032   0.00031
+  latency mean s                      5.34      5.18      5.06
+  latency p95 s                       7.66     8.789     7.805
+
+baseline, corrected labels
+                                     run 1     run 2     run 3
+  name precision %                   100.0     100.0         -
+  name recall %                       14.3      28.6       0.0
+  phone precision %                   25.0      66.7         -
+  phone recall %                      14.3      28.6       0.0
+  branch precision %                 100.0     100.0     100.0
+  branch recall %                      7.1      28.6       7.1
+  correct refusal %                   42.9      35.7      50.0
+  wrong refusal (answerable) %         5.0       5.0       5.0
+  script match %                      75.0      75.0      75.0
+  romanized script match %             0.0       0.0       0.0
+  prices supported %                  75.0      72.2      70.0
+  grounded (judge) %                  70.0         -         -
+  calls / message                      4.0       4.1      4.02
+  cost / message $                0.000307   0.00032   0.00031
+  latency mean s                      5.34      5.18      5.06
+  latency p95 s                       7.66     8.789     7.805
+
+Saved /home/prat_/Downloads/se7en/leads_bot/results/baseline_scores.json

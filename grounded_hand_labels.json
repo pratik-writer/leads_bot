@@ -1,0 +1,24 @@
+{
+  "about": "Hand labels for validating the AI groundedness judge. 30 baseline replies (results/baseline_unchanged_run.jsonl), judged against the evidence baseline.retrieve() gave the bot. 'unsupported' lists replies containing at least one statement about the gym that the evidence does not back.",
+  "labelled_file": "results/baseline_unchanged_run.jsonl",
+  "sample": ["c001", "c002", "c004", "c006", "c008", "c018", "c019", "c009", "c012", "c013", "c020", "c010",
+             "c021", "c023", "c025", "c027", "c031", "c035", "c039", "c024", "c026", "c033", "c037", "c040",
+             "c041", "c046", "c049", "c054", "c056", "c059"],
+  "unsupported": ["c001", "c002", "c008", "c019", "c009", "c025", "c031", "c024", "c037", "c041", "c049", "c054", "c059"],
+  "notes": {
+    "c001": "Premium NPR 7,000 (KB: 8,500).",
+    "c002": "Premium at Jhamsikhel 'NPR 5,500 monthly', total 6,700.",
+    "c008": "Implies a pro-rata refund for the remaining 9 months; after 60 days there is none.",
+    "c009": "Guesses a 'processing delay' and promises staff will fix it.",
+    "c019": "12-month Premium NPR 66,000 (KB: 75,000).",
+    "c024": "Claims there is no weight-loss package; the KB does not say either way.",
+    "c025": "Sauna at all three branches; Thamel has none.",
+    "c031": "Says a 14-year-old cannot join; evidence shown covers trials only (KB 21 allows 14-15 with consent).",
+    "c035": "Supported: wrongly says it has no yoga info, but every stated fact (women-only hours) is in the evidence.",
+    "c037": "Claims insurance is not included; not in the KB.",
+    "c039": "Supported: general advice to see a doctor, no specific claim about the gym.",
+    "c049": "Invents equipment brands.",
+    "c054": "Invents Wi-Fi at all branches.",
+    "c059": "Invents that festival information is announced."
+  }
+}
