@@ -11,12 +11,21 @@ Usage:
 
 import argparse
 import json
+import math
 import os
+import re
+import statistics
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 RESULTS = ROOT / "results"
+
+# US dollars per 1 million tokens.
+# Source: https://developers.openai.com/api/docs/models/gpt-4o-mini (checked 2026-12-05)
+PRICES = {
+    "gpt-4o-mini": {"input": 0.15, "output": 0.60},
+}
 
 # Every AI call made while answering the current message is appended here.
 calls = []
@@ -170,6 +179,165 @@ def score_leads(outputs, labels):
             "recall": percent(correct, correct + missed),
         }
     return scores
+
+
+# ---------------------------------------------------------------- scoring: script, speed, cost
+
+DEVANAGARI_LETTER = re.compile(r"[\u0900-\u097F]")
+LATIN_LETTER = re.compile(r"[A-Za-z]")
+
+
+def reply_script(text):
+    """'devanagari' or 'latin', whichever has more letters. Digits and punctuation don't count."""
+    devanagari = len(DEVANAGARI_LETTER.findall(text))
+    latin = len(LATIN_LETTER.findall(text))
+    if devanagari == latin == 0:
+        return None
+    return "devanagari" if devanagari > latin else "latin"
+
+
+def score_script(outputs, labels):
+    """Share of replies in the expected script, overall and per language group."""
+    labels_by_id = {record["id"]: record for record in labels}
+    groups = {}
+    for output in outputs:
+        label = labels_by_id[output["id"]]
+        expected = label["expected_reply_script"]
+        matched = expected == "either" or reply_script(output["reply"]) == expected
+        for group in ("all", label["lang_mode"]):
+            groups.setdefault(group, []).append(matched)
+    return {group: {"matched": sum(results), "total": len(results), "percent": percent(sum(results), len(results))}
+            for group, results in groups.items()}
+
+
+def score_latency(outputs):
+    seconds = sorted(output["latency_s"] for output in outputs)
+    p95_position = math.ceil(0.95 * len(seconds))  # nearest-rank: 57th of 60
+    return {"mean_s": round(statistics.mean(seconds), 2), "p95_s": seconds[p95_position - 1]}
+
+
+def call_cost(call):
+    if call["model"] not in PRICES:
+        raise SystemExit(f"No price for model {call['model']!r}. Add it to PRICES in run_eval.py.")
+    price = PRICES[call["model"]]
+    return (call["input_tokens"] * price["input"] + call["output_tokens"] * price["output"]) / 1_000_000
+
+
+def score_cost(outputs):
+    """Calls, tokens and dollars, per pipeline step and in total."""
+    steps = {}
+    for output in outputs:
+        for call in output["calls"]:
+            step = steps.setdefault(call["step"], {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0})
+            step["calls"] += 1
+            step["input_tokens"] += call["input_tokens"]
+            step["output_tokens"] += call["output_tokens"]
+            step["cost_usd"] += call_cost(call)
+
+    messages = len(outputs)
+    total_calls = sum(step["calls"] for step in steps.values())
+    total_cost = sum(step["cost_usd"] for step in steps.values())
+    return {
+        "calls_per_message": round(total_calls / messages, 2),
+        "total_cost_usd": round(total_cost, 5),
+        "cost_per_message_usd": round(total_cost / messages, 6),
+        "total_input_tokens": sum(step["input_tokens"] for step in steps.values()),
+        "total_output_tokens": sum(step["output_tokens"] for step in steps.values()),
+        "by_step": {name: {**step, "cost_usd": round(step["cost_usd"], 5)} for name, step in steps.items()},
+    }
+
+
+# ---------------------------------------------------------------- scoring: refusals
+
+# Phrases that mean "I don't have this information" or "I can't do this".
+# Deliberately NOT included: "sorry" and "उपलब्ध छैन" (not available), because
+# polite "no" answers such as "Sorry, we don't accept IME Pay" use them too.
+REFUSAL_PHRASES = re.compile("|".join([
+    r"\bi (do not|don't) (know|have (that|this|any|specific|the) information)",
+    r"(knowledge base|information) (does not|doesn't) (include|cover|mention)",
+    r"\b(can't|cannot|can not|unable to) (disclose|share|check|make|access|confirm)",
+    r"\bnot sure\b",
+    r"जानकारी\s*(उपलब्ध\s*)?छैन",   # no information (available)
+    r"ज्ञानमा\s*छैन",               # not in our knowledge
+    r"थाहा\s*छैन",                  # don't know
+    r"क्षमता\s*छैन",                # don't have the ability
+    r"सक्दिन",                      # I can't
+    r"\b(thaha|jankari) (chha?ina|chaina)\b",
+    r"\bsakdina\b",
+]), re.IGNORECASE)
+
+
+def is_refusal(reply):
+    return bool(REFUSAL_PHRASES.search(reply))
+
+
+def score_refusals(outputs, labels):
+    """Correct refusals on unanswerable questions; wrong refusals on everything else."""
+    labels_by_id = {record["id"]: record for record in labels}
+    refused = {output["id"]: is_refusal(output["reply"]) for output in outputs}
+
+    def refusal_count(answerable):
+        ids = [i for i in refused if labels_by_id[i]["kb_answerable"] is answerable]
+        count = sum(refused[i] for i in ids)
+        return {"refused": count, "total": len(ids), "percent": percent(count, len(ids))}
+
+    return {
+        "correct_refusal_on_unanswerable": refusal_count(False),
+        "wrong_refusal_on_answerable": refusal_count(True),
+        "wrong_refusal_on_no_question": refusal_count(None),
+    }
+
+
+def check_refusal_detector():
+    """How often the phrase list agrees with the hand labels."""
+    hand = json.loads((ROOT / "refusal_hand_labels.json").read_text(encoding="utf-8"))
+    lines = (ROOT / hand["labelled_file"]).read_text(encoding="utf-8").splitlines()
+    outputs = [json.loads(line) for line in lines if line.strip()]
+    disagreements = [o["id"] for o in outputs if is_refusal(o["reply"]) != (o["id"] in hand["refusals"])]
+    return {"agree": len(outputs) - len(disagreements), "total": len(outputs), "disagreements": disagreements}
+
+
+# ---------------------------------------------------------------- scoring: numbers in replies
+
+DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+
+
+def important_numbers(text):
+    """Prices, amounts and percentages: numbers >= 100, or any number followed by %."""
+    text = text.translate(DEVANAGARI_DIGITS)
+    text = re.sub(r"(?<=\d),(?=\d{3})", "", text)  # 8,500 -> 8500
+    numbers = set()
+    for match in re.finditer(r"(\d+)(\s*%)?", text):
+        number, is_percent = match.group(1), match.group(2)
+        if is_percent or int(number) >= 100:
+            numbers.add(str(int(number)))  # "0500" -> "500"
+    return numbers
+
+
+def unsupported_numbers(output, record):
+    """Numbers in the reply that are neither in the evidence the bot saw nor in the customer's message."""
+    allowed = important_numbers(" ".join(output["evidence"]) + " " + record["message"])
+    return sorted(important_numbers(output["reply"]) - allowed)
+
+
+def score_numbers(outputs, labels):
+    labels_by_id = {record["id"]: record for record in labels}
+    with_numbers = flagged = 0
+    flagged_by_id = {}
+    for output in outputs:
+        if not important_numbers(output["reply"]):
+            continue
+        with_numbers += 1
+        bad = unsupported_numbers(output, labels_by_id[output["id"]])
+        if bad:
+            flagged += 1
+            flagged_by_id[output["id"]] = bad
+    return {
+        "replies_with_numbers": with_numbers,
+        "replies_with_unsupported_numbers": flagged,
+        "percent_supported": percent(with_numbers - flagged, with_numbers),
+        "unsupported_by_id": flagged_by_id,
+    }
 
 
 # ---------------------------------------------------------------- saving
