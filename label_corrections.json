@@ -1,0 +1,19 @@
+{
+  "c041": {
+    "reason": "Reference gives Plus as NPR 4,500. kb/04 and kb/05 both say 5,200, as do the references for c001, c021 and c056.",
+    "reference_answer": "Monthly: Basic NPR 3,500, Plus NPR 5,200, Premium NPR 8,500. Registration fee NPR 1,000 one time, waived on 12-month plans."
+  },
+  "c030": {
+    "reason": "Days left on a membership is account-specific; no KB document can answer it. The reference ('42 days left') is invented, and kb_doc_ids is empty.",
+    "kb_answerable": false,
+    "reference_answer": null
+  },
+  "c059": {
+    "reason": "Reference says all five days of Dashain are closed. kb/03 says branches close only on the first day of Dashain; other public holidays run Sunday hours.",
+    "reference_answer": "Dashain ko pahilo din sabai branch banda huncha. Aru public holiday ma Sunday ko samaya anusar khulcha."
+  },
+  "c009": {
+    "reason": "7781920334 is introduced as an order id, not the customer's phone, and it is not a valid Nepali number (mobiles start 97/98, landlines 01). c060 labels an invalid number as null.",
+    "expected_lead_fields": {"name": null, "phone": null, "preferred_branch": null}
+  }
+}
