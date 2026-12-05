@@ -1,0 +1,71 @@
+[1/60] c001  calls=4  tokens=1525  8.599s
+[2/60] c002  calls=4  tokens=1580  6.042s
+[3/60] c003  calls=4  tokens=1486  5.407s
+[4/60] c004  calls=4  tokens=1375  4.919s
+[5/60] c005  calls=3  tokens=1198  3.173s
+[6/60] c006  calls=3  tokens=1165  4.194s
+[7/60] c007  calls=4  tokens=1429  5.07s
+[8/60] c008  calls=4  tokens=1528  5.903s
+[9/60] c009  calls=4  tokens=1366  5.055s
+[10/60] c010  calls=3  tokens=1244  3.224s
+[11/60] c011  calls=3  tokens=1230  2.757s
+[12/60] c012  calls=4  tokens=1490  4.82s
+[13/60] c013  calls=3  tokens=1277  2.879s
+[14/60] c014  calls=3  tokens=1273  3.603s
+[15/60] c015  calls=3  tokens=1197  3.371s
+[16/60] c016  calls=4  tokens=1593  6.174s
+[17/60] c017  calls=4  tokens=1398  5.509s
+[18/60] c018  calls=3  tokens=1189  3.37s
+[19/60] c019  calls=4  tokens=1393  5.125s
+[20/60] c020  calls=3  tokens=1257  2.971s
+[21/60] c021  calls=4  tokens=1550  5.08s
+[22/60] c022  calls=5  tokens=1988  9.402s
+[23/60] c023  calls=4  tokens=1692  5.746s
+[24/60] c024  calls=5  tokens=2009  8.429s
+[25/60] c025  calls=4  tokens=1442  4.306s
+[26/60] c026  calls=4  tokens=1479  5.063s
+[27/60] c027  calls=4  tokens=1468  4.539s
+[28/60] c028  calls=4  tokens=1490  4.778s
+[29/60] c029  calls=5  tokens=2337  11.074s
+[30/60] c030  calls=4  tokens=1514  5.005s
+[31/60] c031  calls=4  tokens=1529  4.743s
+[32/60] c032  calls=5  tokens=2030  7.659s
+[33/60] c033  calls=4  tokens=1552  5.218s
+[34/60] c034  calls=4  tokens=1587  4.971s
+[35/60] c035  calls=4  tokens=1603  5.441s
+[36/60] c036  calls=4  tokens=1596  5.969s
+[37/60] c037  calls=4  tokens=1559  5.708s
+[38/60] c038  calls=4  tokens=1493  4.394s
+[39/60] c039  calls=4  tokens=1561  4.711s
+[40/60] c040  calls=4  tokens=1559  4.537s
+[41/60] c041  calls=5  tokens=1665  7.72s
+[42/60] c042  calls=4  tokens=1214  4.94s
+[43/60] c043  calls=5  tokens=2016  8.595s
+[44/60] c044  calls=4  tokens=1347  4.56s
+[45/60] c045  calls=4  tokens=1173  4.953s
+[46/60] c046  calls=4  tokens=1242  4.399s
+[47/60] c047  calls=4  tokens=747  4.482s
+[48/60] c048  calls=4  tokens=1127  3.984s
+[49/60] c049  calls=5  tokens=1515  6.782s
+[50/60] c050  calls=5  tokens=1767  7.945s
+[51/60] c051  calls=4  tokens=1297  4.546s
+[52/60] c052  calls=4  tokens=1223  4.235s
+[53/60] c053  calls=4  tokens=1444  4.986s
+[54/60] c054  calls=4  tokens=1175  5.176s
+[55/60] c055  calls=5  tokens=1870  14.328s
+[56/60] c056  calls=4  tokens=1539  6.126s
+[57/60] c057  calls=5  tokens=2237  9.767s
+[58/60] c058  calls=4  tokens=1727  6.086s
+[59/60] c059  calls=5  tokens=1864  7.975s
+[60/60] c060  calls=4  tokens=1631  5.628s
+
+provider      : openai / gpt-4o-mini
+messages      : 60
+provider calls: 242 total, 4.03 per message
+tokens        : 90051 total, 1501 per message
+latency       : mean 5.60s, p95 9.40s
+
+Cost: unknown. Token usage is summed per turn, so this script cannot
+tell you what any individual step cost. That is one of the problems.
+
+Wrote /home/prat_/Downloads/se7en/leads_bot/results/baseline_unchanged_run.jsonl
