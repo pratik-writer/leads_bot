@@ -10,31 +10,19 @@ The assignment is in [TASK.md](TASK.md). Decisions, results and limitations are 
 
 ```mermaid
 flowchart TD
-    MSG["Customer message<br/>+ known lead + last 2 turns"] --> LEADS
-    MSG --> LANG
-    MSG --> SEARCH
+    MSG([Customer message]) --> LEADS & LANG & SEARCH
 
-    subgraph CODE["Plain Python (no AI calls)"]
-        LEADS["<b>1. Lead capture</b> (leads.py)<br/>phone: regex + Nepali number rules,<br/>reject gym's own / order ids / friend's<br/>branch: spelling list<br/>name: patterns<br/>never overwrite a known value"]
-        LANG["<b>2. Reply language</b> (text_utils.py)<br/>Devanagari / romanized Nepali / English<br/>by counting letters and Nepali words"]
-        SEARCH["<b>3. Search</b> (search.py)<br/>Devanagari → Latin, spelling folds,<br/>Nepali→English gym words,<br/>BM25 over words + letter pieces<br/>→ top 4 whole documents"]
+    subgraph CODE [Plain Python: no AI calls]
+        LEADS[Lead capture<br/>leads.py]
+        LANG[Reply language<br/>text_utils.py]
+        SEARCH[Search: BM25<br/>search.py]
     end
 
-    INDEX[("KB index<br/>25 documents<br/>built once at startup")] -.-> SEARCH
+    KB[(Knowledge base<br/>indexed once)] --> SEARCH
 
-    LEADS --> PROMPT
-    LANG --> PROMPT
-    SEARCH --> PROMPT
-
-    PROMPT["<b>4. Reply</b> (reply.py)<br/>ONE gpt-4o-mini call, temperature 0<br/>strict JSON: reply, status,<br/>used_documents, customer_name"]
-
-    PROMPT --> CHECKS
-
-    subgraph CHECK["Plain Python checks"]
-        CHECKS["<b>5. Checks</b><br/>API error → retry once<br/>price not in documents → safe reply<br/>AI name used only if code found none<br/>and it appears word for word"]
-    end
-
-    CHECKS --> OUT["Reply + updated lead<br/>+ record of the AI call"]
+    LEADS & LANG & SEARCH --> LLM[One AI call<br/>gpt-4o-mini · reply.py]
+    LLM --> CHECKS[Checks: retry, price guard<br/>reply.py]
+    CHECKS --> OUT([Reply + updated lead])
 ```
 
 Per message: **1 AI call** (the baseline makes 4–5). Indexing: 0 AI calls.
