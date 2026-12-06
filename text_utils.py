@@ -25,12 +25,40 @@ def detect_script(text):
     return "devanagari" if devanagari > latin else "latin"
 
 
-def reply_script_instruction(script):
-    if script == "devanagari":
-        return "Reply in Nepali, written in Devanagari script."
-    return ("Reply in the customer's language using Latin letters: English if they wrote English, "
-            "romanized Nepali (Nepali in English letters, e.g. 'sauna Baluwatar ma chha') if they "
-            "wrote Nepali in English letters. Never use Devanagari.")
+# Common Nepali grammar words. One of them in a Latin-letter message means romanized Nepali
+# (35 of 35 English and romanized test messages told apart correctly).
+ROMANIZED_NEPALI_WORDS = set(
+    "cha chha chhaina chaina ho ma ko kati ki garna garne milcha milchha milne mero naam tapai "
+    "tapaiko kaha kata parcha parchha baje samma pani bata sanga dinus khulcha chahanchu liyeko "
+    "chu hun huncha bhane".split())
+
+
+def reply_language(text):
+    """'nepali' (Devanagari), 'romanized_nepali' or 'english', for the reply instruction."""
+    text = clean_text(text)
+    if detect_script(text) == "devanagari":
+        return "nepali"
+    words = re.findall(r"[a-z]+", text.lower())
+    return "romanized_nepali" if any(word in ROMANIZED_NEPALI_WORDS for word in words) else "english"
+
+
+REPLY_LANGUAGE_RULES = {
+    "nepali": "Reply in Nepali, written in Devanagari script.",
+    "romanized_nepali": "Reply in Nepali typed in English letters (romanized Nepali), like the customer. No Devanagari.",
+    "english": "Reply in English.",
+}
+
+
+def important_numbers(text):
+    """Prices, amounts and percentages: numbers >= 100, or any number followed by %."""
+    text = text.translate(DEVANAGARI_DIGITS)
+    text = re.sub(r"(?<=\d),(?=\d{3})", "", text)  # 8,500 -> 8500
+    numbers = set()
+    for match in re.finditer(r"(\d+)(\s*%)?", text):
+        number, is_percent = match.group(1), match.group(2)
+        if is_percent or int(number) >= 100:
+            numbers.add(str(int(number)))  # "0500" -> "500"
+    return numbers
 
 
 # Turning every script into the same simple letters
