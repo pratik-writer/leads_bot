@@ -88,7 +88,7 @@ is replaced with a safe "contact support" reply. A total passes only if its part
 
 | Item | Problem | Effect on scores |
 |---|---|---|
-| **c041** (likely the deliberate one) | Plus is "NPR 4,500"; both price docs and 3 other labels say 5,200 | None (no score compares to references) |
+| **c041** | Plus is "NPR 4,500"; both price docs and 3 other labels say 5,200 | None (no score compares to references) |
 | **c030** | "Days left on my membership" marked answerable, with an invented "42 days" | Refusal rate: new 62–69% → 64–71%, baseline 31–46% → 36–50% |
 | **c059** | Says all five Dashain days closed; kb/03 says only the first | None |
 | **c009** | An order id (not a valid Nepali number) labelled as the phone | New-bot phone recall 87.5% → 100% |
