@@ -7,12 +7,13 @@ baseline, original labels
   phone recall %                      12.5      25.0       0.0
   branch precision %                 100.0     100.0     100.0
   branch recall %                      7.1      28.6       7.1
-  correct refusal %                   38.5      30.8      46.2
+  correct refusal %                   46.2      30.8      46.2
   wrong refusal (answerable) %         7.3       7.3       7.3
+  right document found %              75.0      75.0      75.0
   script match %                      75.0      75.0      75.0
   romanized script match %             0.0       0.0       0.0
   prices supported %                  75.0      72.2      70.0
-  grounded (judge) %                  70.0         -         -
+  grounded (judge) %                  78.3         -         -
   calls / message                      4.0       4.1      4.02
   cost / message $                0.000307   0.00032   0.00031
   latency mean s                      5.34      5.18      5.06
@@ -26,12 +27,13 @@ baseline, corrected labels
   phone recall %                      14.3      28.6       0.0
   branch precision %                 100.0     100.0     100.0
   branch recall %                      7.1      28.6       7.1
-  correct refusal %                   42.9      35.7      50.0
+  correct refusal %                   50.0      35.7      50.0
   wrong refusal (answerable) %         5.0       5.0       5.0
+  right document found %              75.0      75.0      75.0
   script match %                      75.0      75.0      75.0
   romanized script match %             0.0       0.0       0.0
   prices supported %                  75.0      72.2      70.0
-  grounded (judge) %                  70.0         -         -
+  grounded (judge) %                  78.3         -         -
   calls / message                      4.0       4.1      4.02
   cost / message $                0.000307   0.00032   0.00031
   latency mean s                      5.34      5.18      5.06

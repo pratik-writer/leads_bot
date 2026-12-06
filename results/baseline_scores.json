@@ -1,10 +1,23 @@
 {
   "bot": "baseline",
   "runs": 3,
+  "indexing": {
+    "seconds": 0.002,
+    "documents": 25,
+    "ai_calls": 0,
+    "cost_usd": 0.0
+  },
   "refusal_detector": {
-    "agree": 60,
-    "total": 60,
-    "disagreements": []
+    "results/baseline_unchanged_run.jsonl": {
+      "agree": 60,
+      "total": 60,
+      "disagreements": []
+    },
+    "results/new_labelled_run.jsonl": {
+      "agree": 60,
+      "total": 60,
+      "disagreements": []
+    }
   },
   "original": {
     "per_run": [
@@ -42,9 +55,9 @@
         },
         "refusals": {
           "correct_refusal_on_unanswerable": {
-            "refused": 5,
+            "refused": 6,
             "total": 13,
-            "percent": 38.5
+            "percent": 46.2
           },
           "wrong_refusal_on_answerable": {
             "refused": 3,
@@ -55,6 +68,33 @@
             "refused": 1,
             "total": 6,
             "percent": 16.7
+          }
+        },
+        "search": {
+          "all": {
+            "found": 30,
+            "total": 40,
+            "percent": 75.0
+          },
+          "en": {
+            "found": 15,
+            "total": 15,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "found": 6,
+            "total": 12,
+            "percent": 50.0
+          },
+          "ne_latin": {
+            "found": 8,
+            "total": 10,
+            "percent": 80.0
+          },
+          "mixed": {
+            "found": 1,
+            "total": 3,
+            "percent": 33.3
           }
         },
         "script": {
@@ -147,9 +187,9 @@
           }
         },
         "grounded": {
-          "grounded": 42,
+          "grounded": 47,
           "judged": 60,
-          "percent": 70.0,
+          "percent": 78.3,
           "judge_errors": 0,
           "judge_cost_usd": 0.33742
         }
@@ -201,6 +241,33 @@
             "refused": 1,
             "total": 6,
             "percent": 16.7
+          }
+        },
+        "search": {
+          "all": {
+            "found": 30,
+            "total": 40,
+            "percent": 75.0
+          },
+          "en": {
+            "found": 15,
+            "total": 15,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "found": 6,
+            "total": 12,
+            "percent": 50.0
+          },
+          "ne_latin": {
+            "found": 8,
+            "total": 10,
+            "percent": 80.0
+          },
+          "mixed": {
+            "found": 1,
+            "total": 3,
+            "percent": 33.3
           }
         },
         "script": {
@@ -345,6 +412,33 @@
             "percent": 16.7
           }
         },
+        "search": {
+          "all": {
+            "found": 30,
+            "total": 40,
+            "percent": 75.0
+          },
+          "en": {
+            "found": 15,
+            "total": 15,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "found": 6,
+            "total": 12,
+            "percent": 50.0
+          },
+          "ne_latin": {
+            "found": 8,
+            "total": 10,
+            "percent": 80.0
+          },
+          "mixed": {
+            "found": 1,
+            "total": 3,
+            "percent": 33.3
+          }
+        },
         "script": {
           "all": {
             "matched": 45,
@@ -450,12 +544,13 @@
         "phone recall %": 12.5,
         "branch precision %": 100.0,
         "branch recall %": 7.1,
-        "correct refusal %": 38.5,
+        "correct refusal %": 46.2,
         "wrong refusal (answerable) %": 7.3,
+        "right document found %": 75.0,
         "script match %": 75.0,
         "romanized script match %": 0.0,
         "prices supported %": 75.0,
-        "grounded (judge) %": 70.0,
+        "grounded (judge) %": 78.3,
         "calls / message": 4.0,
         "cost / message $": 0.000307,
         "latency mean s": 5.34,
@@ -470,6 +565,7 @@
         "branch recall %": 28.6,
         "correct refusal %": 30.8,
         "wrong refusal (answerable) %": 7.3,
+        "right document found %": 75.0,
         "script match %": 75.0,
         "romanized script match %": 0.0,
         "prices supported %": 72.2,
@@ -488,6 +584,7 @@
         "branch recall %": 7.1,
         "correct refusal %": 46.2,
         "wrong refusal (answerable) %": 7.3,
+        "right document found %": 75.0,
         "script match %": 75.0,
         "romanized script match %": 0.0,
         "prices supported %": 70.0,
@@ -531,13 +628,18 @@
       },
       "correct refusal %": {
         "min": 30.8,
-        "mean": 38.5,
+        "mean": 41.0667,
         "max": 46.2
       },
       "wrong refusal (answerable) %": {
         "min": 7.3,
         "mean": 7.3,
         "max": 7.3
+      },
+      "right document found %": {
+        "min": 75.0,
+        "mean": 75.0,
+        "max": 75.0
       },
       "script match %": {
         "min": 75.0,
@@ -555,9 +657,9 @@
         "max": 75.0
       },
       "grounded (judge) %": {
-        "min": 70.0,
-        "mean": 70.0,
-        "max": 70.0
+        "min": 78.3,
+        "mean": 78.3,
+        "max": 78.3
       },
       "calls / message": {
         "min": 4.0,
@@ -617,9 +719,9 @@
         },
         "refusals": {
           "correct_refusal_on_unanswerable": {
-            "refused": 6,
+            "refused": 7,
             "total": 14,
-            "percent": 42.9
+            "percent": 50.0
           },
           "wrong_refusal_on_answerable": {
             "refused": 2,
@@ -630,6 +732,33 @@
             "refused": 1,
             "total": 6,
             "percent": 16.7
+          }
+        },
+        "search": {
+          "all": {
+            "found": 30,
+            "total": 40,
+            "percent": 75.0
+          },
+          "en": {
+            "found": 15,
+            "total": 15,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "found": 6,
+            "total": 12,
+            "percent": 50.0
+          },
+          "ne_latin": {
+            "found": 8,
+            "total": 10,
+            "percent": 80.0
+          },
+          "mixed": {
+            "found": 1,
+            "total": 3,
+            "percent": 33.3
           }
         },
         "script": {
@@ -722,9 +851,9 @@
           }
         },
         "grounded": {
-          "grounded": 42,
+          "grounded": 47,
           "judged": 60,
-          "percent": 70.0,
+          "percent": 78.3,
           "judge_errors": 0,
           "judge_cost_usd": 0.33742
         }
@@ -776,6 +905,33 @@
             "refused": 1,
             "total": 6,
             "percent": 16.7
+          }
+        },
+        "search": {
+          "all": {
+            "found": 30,
+            "total": 40,
+            "percent": 75.0
+          },
+          "en": {
+            "found": 15,
+            "total": 15,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "found": 6,
+            "total": 12,
+            "percent": 50.0
+          },
+          "ne_latin": {
+            "found": 8,
+            "total": 10,
+            "percent": 80.0
+          },
+          "mixed": {
+            "found": 1,
+            "total": 3,
+            "percent": 33.3
           }
         },
         "script": {
@@ -920,6 +1076,33 @@
             "percent": 16.7
           }
         },
+        "search": {
+          "all": {
+            "found": 30,
+            "total": 40,
+            "percent": 75.0
+          },
+          "en": {
+            "found": 15,
+            "total": 15,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "found": 6,
+            "total": 12,
+            "percent": 50.0
+          },
+          "ne_latin": {
+            "found": 8,
+            "total": 10,
+            "percent": 80.0
+          },
+          "mixed": {
+            "found": 1,
+            "total": 3,
+            "percent": 33.3
+          }
+        },
         "script": {
           "all": {
             "matched": 45,
@@ -1025,12 +1208,13 @@
         "phone recall %": 14.3,
         "branch precision %": 100.0,
         "branch recall %": 7.1,
-        "correct refusal %": 42.9,
+        "correct refusal %": 50.0,
         "wrong refusal (answerable) %": 5.0,
+        "right document found %": 75.0,
         "script match %": 75.0,
         "romanized script match %": 0.0,
         "prices supported %": 75.0,
-        "grounded (judge) %": 70.0,
+        "grounded (judge) %": 78.3,
         "calls / message": 4.0,
         "cost / message $": 0.000307,
         "latency mean s": 5.34,
@@ -1045,6 +1229,7 @@
         "branch recall %": 28.6,
         "correct refusal %": 35.7,
         "wrong refusal (answerable) %": 5.0,
+        "right document found %": 75.0,
         "script match %": 75.0,
         "romanized script match %": 0.0,
         "prices supported %": 72.2,
@@ -1063,6 +1248,7 @@
         "branch recall %": 7.1,
         "correct refusal %": 50.0,
         "wrong refusal (answerable) %": 5.0,
+        "right document found %": 75.0,
         "script match %": 75.0,
         "romanized script match %": 0.0,
         "prices supported %": 70.0,
@@ -1106,13 +1292,18 @@
       },
       "correct refusal %": {
         "min": 35.7,
-        "mean": 42.8667,
+        "mean": 45.2333,
         "max": 50.0
       },
       "wrong refusal (answerable) %": {
         "min": 5.0,
         "mean": 5.0,
         "max": 5.0
+      },
+      "right document found %": {
+        "min": 75.0,
+        "mean": 75.0,
+        "max": 75.0
       },
       "script match %": {
         "min": 75.0,
@@ -1130,9 +1321,9 @@
         "max": 75.0
       },
       "grounded (judge) %": {
-        "min": 70.0,
-        "mean": 70.0,
-        "max": 70.0
+        "min": 78.3,
+        "mean": 78.3,
+        "max": 78.3
       },
       "calls / message": {
         "min": 4.0,
