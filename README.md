@@ -1,4 +1,4 @@
-# Pulse Fitness Nepal: lead capture and reply bot
+#  Lead capture and reply bot
 
 A chatbot that answers customer questions only from the knowledge base in `kb/` and captures lead details
 (name, phone, preferred branch), in English, Nepali (Devanagari) and romanized Nepali.
