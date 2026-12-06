@@ -108,3 +108,22 @@ def extract_phone(message):
         if phone:
             phones.add(phone)
     return phones.pop() if len(phones) == 1 else None
+
+
+# ---------------------------------------------------------------- 2. lead capture: branch
+
+# Official names, spellings seen in the test messages, and misspellings the
+# baseline's own replies produced (बलुवाटर, थामेल, झम्सिकेल).
+BRANCH_SPELLINGS = {
+    "Thamel": ["thamel", "थमेल", "थामेल"],
+    "Baluwatar": ["baluwatar", "baluatar", "बालुवाटार", "बलुवाटार", "बलुवाटर"],
+    "Jhamsikhel": ["jhamsikhel", "jhamshikhel", "jhamsikel", "झम्सिखेल", "झम्सिकेल"],
+}
+
+
+def extract_branch(message):
+    """The one branch named in the message, or None if none or more than one."""
+    text = clean_text(message).lower()
+    found = {branch for branch, spellings in BRANCH_SPELLINGS.items()
+             if any(spelling in text for spelling in spellings)}
+    return found.pop() if len(found) == 1 else None
