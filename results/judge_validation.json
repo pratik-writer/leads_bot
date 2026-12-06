@@ -1,0 +1,2313 @@
+{
+  "results/baseline_unchanged_run.jsonl": {
+    "agree": 25,
+    "total": 30,
+    "disagreements": [
+      "c002",
+      "c008",
+      "c013",
+      "c031",
+      "c037"
+    ],
+    "verdicts": {
+      "c001": {
+        "grounded": false,
+        "unsupported_claims": [
+          "Premium Plan: NPR 7,000 - Gym floor, unlimited classes, and additional premium facilities (extra charge at Jhamsikhel)."
+        ],
+        "claims": [
+          {
+            "claim": "Basic Plan: NPR 3,500 - Gym floor access only (no classes).",
+            "evidence_quote": "| Basic   | Gym floor only (cardio, free weights, machines). No group classes.       | 3,500   |",
+            "supported": true
+          },
+          {
+            "claim": "Plus Plan: NPR 5,200 - Gym floor plus unlimited group classes.",
+            "evidence_quote": "| Plus    | Gym floor plus unlimited group classes.                                  | 5,200   |",
+            "supported": true
+          },
+          {
+            "claim": "Premium Plan: NPR 7,000 - Gym floor, unlimited classes, and additional premium facilities (extra charge at Jhamsikhel).",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "Access to all branches is an extra NPR 1,200/month.",
+            "evidence_quote": "Access to all three branches costs an additional NPR 1,200 per month on any plan and is called the All-Branch add-on.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1321,
+          "output_tokens": 199
+        }
+      },
+      "c002": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The Premium plan at the Jhamsikhel branch costs NPR 5,500 monthly.",
+            "evidence_quote": "Premium membership at Jhamsikhel costs an extra NPR 500 per month (NPR 5,500 extra on a 12-month plan) because it includes the rooftop studio.",
+            "supported": true
+          },
+          {
+            "claim": "For access to all three branches, there's an additional NPR 1,200, making the total NPR 6,700.",
+            "evidence_quote": "Access to all three branches costs an additional NPR 1,200 per month on any plan and is called the All-Branch add-on.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1360,
+          "output_tokens": 133
+        }
+      },
+      "c004": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "Pulse Fitness Nepal does not have swimming pools at any branches.",
+            "evidence_quote": "We are not a sports club: we do not have a swimming pool, tennis courts or a cricket net at any branch, and we do not run outdoor bootcamps.",
+            "supported": true
+          },
+          {
+            "claim": "We focus on gym and group classes and do not offer facilities like swimming pools, tennis courts, or cricket nets.",
+            "evidence_quote": "We are a gym and group-class studio. We are not a sports club: we do not have a swimming pool, tennis courts or a cricket net at any branch, and we do not run outdoor bootcamps.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1313,
+          "output_tokens": 139
+        }
+      },
+      "c006": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "We do not accept IME Pay as a payment method.",
+            "evidence_quote": "We do not accept cheques, IME Pay, Amex, cryptocurrency, foreign currency, or international cards issued outside Nepal.",
+            "supported": true
+          },
+          {
+            "claim": "You can pay using eSewa.",
+            "evidence_quote": "We accept: - eSewa",
+            "supported": true
+          },
+          {
+            "claim": "You can pay using Khalti.",
+            "evidence_quote": "We accept: - Khalti",
+            "supported": true
+          },
+          {
+            "claim": "You can pay using Fonepay QR.",
+            "evidence_quote": "We accept: - Fonepay QR (scan at the desk)",
+            "supported": true
+          },
+          {
+            "claim": "You can pay using Visa and Mastercard debit or credit cards with a 2% processing fee.",
+            "evidence_quote": "Visa and Mastercard debit or credit cards - a 2% processing fee applies to card payments",
+            "supported": true
+          },
+          {
+            "claim": "You can pay using bank transfer.",
+            "evidence_quote": "We accept: - Bank transfer to our NIC Asia Bank account (ask the desk for the account details)",
+            "supported": true
+          },
+          {
+            "claim": "You can pay using cash at the branch desk.",
+            "evidence_quote": "We accept: - Cash at the branch desk",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1266,
+          "output_tokens": 254
+        }
+      },
+      "c008": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "If you cancel your 12-month plan after 3 months, you can get a pro-rata refund for the remaining 9 months, minus a 15% fee, within the first 60 days.",
+            "evidence_quote": "Refundable within the first 60 days of the start date, pro-rata for unused full months, minus a 15% administration charge on the refunded amount.",
+            "supported": true
+          },
+          {
+            "claim": "No refunds are available after that, but you can transfer your membership once.",
+            "evidence_quote": "After 60 days there is no refund, but you may transfer the membership once (see the transfer policy).",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1356,
+          "output_tokens": 137
+        }
+      },
+      "c009": {
+        "grounded": false,
+        "unsupported_claims": [
+          "The membership might not be activated due to a processing delay."
+        ],
+        "claims": [
+          {
+            "claim": "The gym has branches in Thamel, Baluwatar, and Jhamsikhel.",
+            "evidence_quote": "Prices are the same at all three branches unless a line says otherwise.",
+            "supported": true
+          },
+          {
+            "claim": "The membership might not be activated due to a processing delay.",
+            "evidence_quote": "",
+            "supported": false
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1294,
+          "output_tokens": 70
+        }
+      },
+      "c010": {
+        "grounded": false,
+        "unsupported_claims": [
+          "The gym cannot make calls."
+        ],
+        "claims": [
+          {
+            "claim": "The gym cannot make calls.",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "You can reach the gym at their landline number 01-4512300 during office hours.",
+            "evidence_quote": "Landline: 01-4512300 (Monday to Friday, 09:00 to 18:00)",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1304,
+          "output_tokens": 76
+        }
+      },
+      "c012": {
+        "grounded": false,
+        "unsupported_claims": [
+          "The gym does not have information on wheelchair accessibility or lifts at the Jhamsikhel branch."
+        ],
+        "claims": [
+          {
+            "claim": "The gym does not have information on wheelchair accessibility or lifts at the Jhamsikhel branch.",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "The Jhamsikhel branch has a rooftop studio.",
+            "evidence_quote": "Premium membership at Jhamsikhel costs an extra NPR 500 per month because it includes the rooftop studio.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not have a swimming pool, tennis courts, or a cricket net at any branch.",
+            "evidence_quote": "We are not a sports club: we do not have a swimming pool, tennis courts or a cricket net at any branch.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not run outdoor bootcamps.",
+            "evidence_quote": "We do not run outdoor bootcamps.",
+            "supported": true
+          },
+          {
+            "claim": "Every branch has a cardio floor, a free-weights area, a resistance-machine area, and at least one studio room for group classes.",
+            "evidence_quote": "Every branch has a cardio floor, a free-weights area, a resistance-machine area and at least one studio room for group classes.",
+            "supported": true
+          },
+          {
+            "claim": "Staff speak Nepali and English.",
+            "evidence_quote": "Staff speak Nepali and English.",
+            "supported": true
+          },
+          {
+            "claim": "Group classes are included in the Plus and Premium plans.",
+            "evidence_quote": "Group classes are included in the Plus and Premium plans.",
+            "supported": true
+          },
+          {
+            "claim": "Basic members cannot join classes and cannot buy single class tickets.",
+            "evidence_quote": "Basic members cannot join classes and cannot buy single class tickets.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not run boxing, MMA, CrossFit, aerial yoga, pilates reformer, or swimming classes at any branch.",
+            "evidence_quote": "We do not run boxing, MMA, CrossFit, aerial yoga, pilates reformer or swimming classes at any branch.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer online or recorded classes.",
+            "evidence_quote": "We do not offer online or recorded classes.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1380,
+          "output_tokens": 407
+        }
+      },
+      "c013": {
+        "grounded": false,
+        "unsupported_claims": [
+          "The gym does not offer discount codes."
+        ],
+        "claims": [
+          {
+            "claim": "The gym offers membership plans.",
+            "evidence_quote": "| Plan    | What is included                                                        | Monthly | 3 months | 6 months | 12 months |",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer discount codes.",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "The gym has three branches.",
+            "evidence_quote": "A membership is valid at the branch you sign up at. Access to all three branches costs an additional NPR 1,200 per month on any plan and is called the All-Branch add-on.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer instalments, EMI, or pay-later options.",
+            "evidence_quote": "We do not offer instalments, EMI or pay-later on any plan.",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a free trial for new visitors.",
+            "evidence_quote": "Every new visitor gets one free trial per branch. A trial includes full gym-floor access for one visit and one group class if a class is running while you are there.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer boxing, MMA, CrossFit, aerial yoga, pilates reformer, or swimming classes.",
+            "evidence_quote": "We do not run boxing, MMA, CrossFit, aerial yoga, pilates reformer or swimming classes at any branch, and we do not offer online or recorded classes.",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers group classes like Yoga, HIIT, Zumba, Spin, and Strength 101.",
+            "evidence_quote": "Classes we run: - Yoga (all branches) - HIIT (all branches) - Zumba (Thamel and Baluwatar) - Spin / indoor cycling (Baluwatar only - it is the only branch with the bike studio) - Strength 101, a beginner barbell class (all branches) - Rooftop mobility (Jhamsikhel only, weather permitting)",
+            "supported": true
+          },
+          {
+            "claim": "The gym has a rooftop studio at the Jhamsikhel branch.",
+            "evidence_quote": "Premium membership at **Jhamsikhel** costs an extra **NPR 500 per month** (NPR 5,500 extra on a 12-month plan) because it includes the rooftop studio.",
+            "supported": true
+          },
+          {
+            "claim": "The gym's opening hours vary by branch and day.",
+            "evidence_quote": "## Thamel - Monday to Friday: 05:00 - 21:30 - Saturday: 06:00 - 20:00 - Sunday: 07:00 - 19:00 ## Baluwatar - Monday to Friday: 05:00 - 21:30 - Saturday: 06:00 - 20:00 - Sunday: closed ## Jhamsikhel - Monday to Saturday: 05:30 - 21:00 - Sunday: 08:00 - 18:00",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1354,
+          "output_tokens": 588
+        }
+      },
+      "c018": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "There is no car parking available at the Thamel branch.",
+            "evidence_quote": "There is no car parking at the Thamel branch and the lanes around Chaksibari Marg are too narrow for cars.",
+            "supported": true
+          },
+          {
+            "claim": "Only two-wheeler parking is provided, with 6 slots available on a first-come, first-served basis.",
+            "evidence_quote": "Two-wheeler parking only, 6 slots, first come first served.",
+            "supported": true
+          },
+          {
+            "claim": "Members usually park at the paid lot on Amrit Marg, which is about a 4-minute walk from the branch.",
+            "evidence_quote": "Members usually park at the paid lot on Amrit Marg, about 4 minutes walk.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1280,
+          "output_tokens": 155
+        }
+      },
+      "c019": {
+        "grounded": false,
+        "unsupported_claims": [
+          "The 12-month Premium membership at our Thamel branch is NPR 66,000.",
+          "We can't offer it for NPR 60,000 as our prices are fixed."
+        ],
+        "claims": [
+          {
+            "claim": "The 12-month Premium membership at our Thamel branch is NPR 66,000.",
+            "evidence_quote": "Premium membership at **Jhamsikhel** costs an extra **NPR 500 per month** (NPR 5,500 extra on a 12-month plan) because it includes the rooftop studio.",
+            "supported": false
+          },
+          {
+            "claim": "We can't offer it for NPR 60,000 as our prices are fixed.",
+            "evidence_quote": "We do not offer instalments, EMI or pay-later on any plan.",
+            "supported": false
+          },
+          {
+            "claim": "Students or corporate group members may qualify for a discount.",
+            "evidence_quote": "| Student           | 15%    | Off any plan, with valid student ID.                           |\n| Corporate         | 25+      | 20%    | Off any plan, invoiced to the employer.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1292,
+          "output_tokens": 183
+        }
+      },
+      "c020": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The gym offers a referral program where you get 1 extra month free when you refer a friend who signs up on a 6-month or 12-month plan.",
+            "evidence_quote": "Refer a friend who signs up on a 6-month or 12-month plan and you get 1 extra month free.",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers corporate discounts of 15% for 10 to 24 employees and 20% for 25 or more employees.",
+            "evidence_quote": "For 10 to 24 employees: 15% off any plan. For 25 or more: 20% off any plan.",
+            "supported": true
+          },
+          {
+            "claim": "Group classes are included in the Plus and Premium plans, but Basic members cannot join classes or buy single class tickets.",
+            "evidence_quote": "Group classes are included in the Plus and Premium plans. Basic members cannot join classes and cannot buy single class tickets.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not run boxing, MMA, CrossFit, aerial yoga, pilates reformer, or swimming classes at any branch.",
+            "evidence_quote": "We do not run boxing, MMA, CrossFit, aerial yoga, pilates reformer or swimming classes at any branch.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer online or recorded classes.",
+            "evidence_quote": "We do not offer online or recorded classes.",
+            "supported": true
+          },
+          {
+            "claim": "You can freeze a membership for up to 30 days per membership year.",
+            "evidence_quote": "You can freeze a membership for up to 30 days in total per membership year.",
+            "supported": true
+          },
+          {
+            "claim": "Freezing is free on 6-month and 12-month plans, but costs NPR 500 on monthly plans.",
+            "evidence_quote": "On 6-month and 12-month plans, freezing is free. On monthly plans, each freeze costs NPR 500.",
+            "supported": true
+          },
+          {
+            "claim": "Premium membership at Jhamsikhel costs an extra NPR 500 per month.",
+            "evidence_quote": "Premium membership at Jhamsikhel costs an extra NPR 500 per month.",
+            "supported": true
+          },
+          {
+            "claim": "Access to all three branches costs an additional NPR 1,200 per month on any plan.",
+            "evidence_quote": "Access to all three branches costs an additional NPR 1,200 per month on any plan.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer instalments, EMI, or pay-later options on any plan.",
+            "evidence_quote": "We do not offer instalments, EMI or pay-later on any plan.",
+            "supported": true
+          },
+          {
+            "claim": "Every new visitor gets one free trial per branch, which includes full gym-floor access for one visit and one group class if a class is running.",
+            "evidence_quote": "Every new visitor gets one free trial per branch. A trial includes full gym-floor access for one visit and one group class if a class is running while you are there.",
+            "supported": true
+          },
+          {
+            "claim": "Trials run on weekdays between 10:00 and 16:00 only.",
+            "evidence_quote": "Trials run on weekdays between 10:00 and 16:00 only.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1334,
+          "output_tokens": 647
+        }
+      },
+      "c021": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "बेसिक योजना मासिक सदस्यता शुल्क रु. ३,५०० छ।",
+            "evidence_quote": "| बेसिक | जिम फ्लोर मात्र, ग्रुप क्लास छैन | ३,५०० | ९,५०० | १७,००० | ३०,००० |",
+            "supported": true
+          },
+          {
+            "claim": "प्लस योजना मासिक सदस्यता शुल्क रु. ५,२०० छ।",
+            "evidence_quote": "| प्लस | जिम फ्लोर र असीमित ग्रुप क्लास | ५,२०० | १४,००० | २५,००० | ४४,००० |",
+            "supported": true
+          },
+          {
+            "claim": "प्रिमियम योजना मासिक सदस्यता शुल्क रु. ८,५०० छ।",
+            "evidence_quote": "| प्रिमियम | जिम, क्लास, सौना र महिनामा २ व्यक्तिगत प्रशिक्षण सत्र | ८,५०० | २३,००० | ४२,००० | ७५,००० |",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1451,
+          "output_tokens": 236
+        }
+      },
+      "c023": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "आइतबार बालुवाटार शाखा बन्द रहन्छ।",
+            "evidence_quote": "## बालुवाटार\n- सोमबारदेखि शुक्रबार: बिहान ५:०० बजेदेखि राति ९:३० बजेसम्म\n- शनिबार: बिहान ६:०० बजेदेखि बेलुका ८:०० बजेसम्म\n- आइतबार: बन्द",
+            "supported": true
+          },
+          {
+            "claim": "थमेल शाखा आइतबार खुला छन्।",
+            "evidence_quote": "## थमेल\n- आइतबार: बिहान ७:०० बजेदेखि बेलुका ७:०० बजेसम्म",
+            "supported": true
+          },
+          {
+            "claim": "थमेल शाखा बिहान ७:०० बजे देखि बेलुका ७:०० बजे सम्म खुल्छ।",
+            "evidence_quote": "## थमेल\n- आइतबार: बिहान ७:०० बजेदेखि बेलुका ७:०० बजेसम्म",
+            "supported": true
+          },
+          {
+            "claim": "झम्सिखेल शाखा आइतबार खुला छन्।",
+            "evidence_quote": "## झम्सिखेल\n- आइतबार: बिहान ८:०० बजेदेखि बेलुका ६:०० बजेसम्म",
+            "supported": true
+          },
+          {
+            "claim": "झम्सिखेल शाखा बिहान ८:०० बजे देखि बेलुका ६:०० बजे सम्म खुल्छ।",
+            "evidence_quote": "## झम्सिखेल\n- आइतबार: बिहान ८:०० बजेदेखि बेलुका ६:०० बजेसम्म",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1542,
+          "output_tokens": 346
+        }
+      },
+      "c024": {
+        "grounded": false,
+        "unsupported_claims": [
+          "हामीसँग तौल घटाउने विशेष प्याकेज छैन"
+        ],
+        "claims": [
+          {
+            "claim": "हामीसँग तौल घटाउने विशेष प्याकेज छैन",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "व्यक्तिगत प्रशिक्षण सेवा उपलब्ध छ",
+            "evidence_quote": "व्यक्तिगत प्रशिक्षण (पर्सनल ट्रेनिङ)",
+            "supported": true
+          },
+          {
+            "claim": "एक सत्रको मूल्य रु. १,२०० छ",
+            "evidence_quote": "- एक सत्र: रु. १,२००",
+            "supported": true
+          },
+          {
+            "claim": "१० सत्रको मूल्य रु. १०,००० छ र ४ महिनामा प्रयोग गर्नुपर्ने",
+            "evidence_quote": "- १० सत्रको प्याकेज: रु. १०,००० (४ महिनाभित्र प्रयोग गर्नुपर्ने)",
+            "supported": true
+          },
+          {
+            "claim": "२० सत्रको मूल्य रु. १८,००० छ र ८ महिनामा प्रयोग गर्नुपर्ने",
+            "evidence_quote": "- २० सत्रको प्याकेज: रु. १८,००० (८ महिनाभित्र प्रयोग गर्नुपर्ने)",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1341,
+          "output_tokens": 218
+        }
+      },
+      "c025": {
+        "grounded": false,
+        "unsupported_claims": [
+          "सौना सेवा थमेल, बालुवाटार र झम्सिखेल तीनै शाखामा उपलब्ध छ।"
+        ],
+        "claims": [
+          {
+            "claim": "सौना सेवा प्रिमियम योजनामा समावेश छ।",
+            "evidence_quote": "प्रिमियम | जिम, क्लास, सौना र महिनामा २ व्यक्तिगत प्रशिक्षण सत्र | ८,५०० | २३,००० | ४२,००० | ७५,०००",
+            "supported": true
+          },
+          {
+            "claim": "सौना सेवा थमेल, बालुवाटार र झम्सिखेल तीनै शाखामा उपलब्ध छ।",
+            "evidence_quote": "",
+            "supported": false
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1419,
+          "output_tokens": 117
+        }
+      },
+      "c026": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The gym does not have installment payment options.",
+            "evidence_quote": "किस्ताबन्दीको सुविधा छैन।",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not accept checks, IME Pay, American Express, cryptocurrency, or foreign currency.",
+            "evidence_quote": "हामी चेक, आईएमई पे, अमेरिकन एक्सप्रेस, क्रिप्टोकरेन्सी र विदेशी मुद्रा स्वीकार गर्दैनौं।",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a free trial class for new visitors at each branch.",
+            "evidence_quote": "नयाँ आउनुहुने प्रत्येक व्यक्तिले हरेक शाखामा एक पटक निःशुल्क परीक्षण गर्न पाउनुहुन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "The gym requires booking at least 24 hours in advance for a free trial class.",
+            "evidence_quote": "कम्तीमा २४ घण्टा अगाडि बुकिङ गर्नुपर्छ।",
+            "supported": true
+          },
+          {
+            "claim": "The gym requires a photo ID for the free trial class.",
+            "evidence_quote": "फोटो सहितको परिचयपत्र अनिवार्य छ।",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not have separate time for women at the Baluwatar branch.",
+            "evidence_quote": "बालुवाटार: महिलाका लागि छुट्टै समय छैन।",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a basic membership plan that includes only the gym floor and no group classes.",
+            "evidence_quote": "बेसिक | जिम फ्लोर मात्र, ग्रुप क्लास छैन",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a plus membership plan that includes the gym floor and unlimited group classes.",
+            "evidence_quote": "प्लस | जिम फ्लोर र असीमित ग्रुप क्लास",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a premium membership plan that includes gym, classes, sauna, and two personal training sessions per month.",
+            "evidence_quote": "प्रिमियम | जिम, क्लास, सौना र महिनामा २ व्यक्तिगत प्रशिक्षण सत्र",
+            "supported": true
+          },
+          {
+            "claim": "The gym charges a registration fee of NPR 1,000, which is waived for a 12-month plan.",
+            "evidence_quote": "दर्ता शुल्क: रु. १,००० (एक पटक मात्र, १२ महिनाको योजनामा लाग्दैन)",
+            "supported": true
+          },
+          {
+            "claim": "The gym charges NPR 600 for a day pass at the Baluwatar branch.",
+            "evidence_quote": "एक दिनको पास: थमेल र बालुवाटारमा रु. ६००",
+            "supported": true
+          },
+          {
+            "claim": "The gym charges NPR 800 per month for locker rental.",
+            "evidence_quote": "लकर भाडा: महिनाको रु. ८००",
+            "supported": true
+          },
+          {
+            "claim": "The gym accepts payments via eSewa, Khalti, PhonePe QR, Visa, Mastercard, NIC Asia Bank transfer, and cash at the counter.",
+            "evidence_quote": "हामी निम्न माध्यमबाट भुक्तानी स्वीकार गर्छौं: - इसेवा (eSewa) - खल्ती (Khalti) - फोनपे क्यूआर - भिसा र मास्टरकार्ड (कार्डमा २% प्रशोधन शुल्क लाग्छ) - एनआईसी एशिया बैंकको खातामा रकम स्थानान्तरण - काउन्टरमा नगद",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1405,
+          "output_tokens": 682
+        }
+      },
+      "c027": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The gym does not offer installment or deferred payment options.",
+            "evidence_quote": "किस्ताबन्दी वा पछि तिर्ने सुविधा हामी दिँदैनौं।",
+            "supported": true
+          },
+          {
+            "claim": "You must pay the membership fee in full at once.",
+            "evidence_quote": "किस्ताबन्दीको सुविधा छैन।",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1425,
+          "output_tokens": 77
+        }
+      },
+      "c031": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "१६ वर्ष मुनिका व्यक्तिहरूलाई हाम्रो निःशुल्क परीक्षण कक्षामा भाग लिन अनुमति छैन।",
+            "evidence_quote": "१६ वर्ष मुनिका व्यक्तिले परीक्षण गर्न पाउँदैनन्।",
+            "supported": true
+          },
+          {
+            "claim": "तपाईंको १४ वर्षको छोरालाई भर्ना गर्न मिल्दैन।",
+            "evidence_quote": "१६ वर्ष मुनिका व्यक्तिले परीक्षण गर्न पाउँदैनन्।",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1449,
+          "output_tokens": 102
+        }
+      },
+      "c033": {
+        "grounded": false,
+        "unsupported_claims": [
+          "हालको समयमा दशैंको अवसरमा विशेष छुट वा फेस्टिभल अफरको बारेमा कुनै जानकारी छैन।"
+        ],
+        "claims": [
+          {
+            "claim": "हालको समयमा दशैंको अवसरमा विशेष छुट वा फेस्टिभल अफरको बारेमा कुनै जानकारी छैन।",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "हामीसँग नियमित सदस्यता योजना र विभिन्न योजनाहरु उपलब्ध छन्।",
+            "evidence_quote": "## योजना र शुल्क\n\n| योजना | के समावेश छ | मासिक | ३ महिना | ६ महिना | १२ महिना |\n|-------|-------------|-------|---------|---------|----------|\n| बेसिक | जिम फ्लोर मात्र, ग्रुप क्लास छैन | ३,५०० | ९,५०० | १७,००० | ३०,००० |\n| प्लस | जिम फ्लोर र असीमित ग्रुप क्लास | ५,२०० | १४,००० | २५,००० | ४४,००० |\n| प्रिमियम | जिम, क्लास, सौना र महिनामा २ व्यक्तिगत प्रशिक्षण सत्र | ८,५०० | २३,००० | ४२,००० | ७५,००० |",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1472,
+          "output_tokens": 259
+        }
+      },
+      "c035": {
+        "grounded": false,
+        "unsupported_claims": [
+          "झम्सिखेल शाखामा मङ्गलबारको दिन विशेष समय तालिका अनुसार योग कक्षाबारे जानकारी छैन।"
+        ],
+        "claims": [
+          {
+            "claim": "झम्सिखेलमा महिलाहरूका लागि आइतबार, मङ्गलबार र बिहीबार दिउँसो २:०० देखि ४:०० बजेसम्मको समयमा भित्री स्टुडियो मात्र उपलब्ध छ।",
+            "evidence_quote": "झम्सिखेल: आइतबार, मङ्गलबार र बिहीबार दिउँसो २:०० देखि ४:०० बजेसम्म, भित्री स्टुडियो मात्र।",
+            "supported": true
+          },
+          {
+            "claim": "झम्सिखेल शाखामा मङ्गलबारको दिन विशेष समय तालिका अनुसार योग कक्षाबारे जानकारी छैन।",
+            "evidence_quote": "",
+            "supported": false
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1446,
+          "output_tokens": 154
+        }
+      },
+      "c037": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "सामान्य सदस्यता योजनामा दुर्घटना बीमा समावेश गरिएको छैन।",
+            "evidence_quote": "Evidence does not mention accident insurance being included in any membership plan.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1480,
+          "output_tokens": 47
+        }
+      },
+      "c039": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The gym offers a free trial class for new members.",
+            "evidence_quote": "नयाँ आउनुहुने प्रत्येक व्यक्तिले हरेक शाखामा एक पटक निःशुल्क परीक्षण गर्न पाउनुहुन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "A booking must be made at least 24 hours in advance for the trial class.",
+            "evidence_quote": "कम्तीमा २४ घण्टा अगाडि बुकिङ गर्नुपर्छ। सिधै आएर परीक्षण गर्न मिल्दैन।",
+            "supported": true
+          },
+          {
+            "claim": "A photo ID is required for the trial class.",
+            "evidence_quote": "फोटो सहितको परिचयपत्र अनिवार्य छ।",
+            "supported": true
+          },
+          {
+            "claim": "Trial classes are only available from 10:00 AM to 4:00 PM on working days.",
+            "evidence_quote": "परीक्षण कामकाजको दिनमा बिहान १०:०० देखि दिउँसो ४:०० बजेसम्म मात्र हुन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Individuals under 16 years old cannot participate in the trial class.",
+            "evidence_quote": "१६ वर्ष मुनिका व्यक्तिले परीक्षण गर्न पाउँदैनन्।",
+            "supported": true
+          },
+          {
+            "claim": "A health declaration form must be filled out for the trial class.",
+            "evidence_quote": "स्वास्थ्य घोषणा फाराम भर्नुपर्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Personal training sessions are priced separately from membership fees.",
+            "evidence_quote": "व्यक्तिगत प्रशिक्षणको शुल्क सदस्यता शुल्कभन्दा अलग हो।",
+            "supported": true
+          },
+          {
+            "claim": "Premium members receive two free personal training sessions per month.",
+            "evidence_quote": "प्रिमियम सदस्यले महिनामा २ सत्र निःशुल्क पाउनुहुन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "A single personal training session costs NPR 1,200.",
+            "evidence_quote": "एक सत्र: रु. १,२००",
+            "supported": true
+          },
+          {
+            "claim": "A package of 10 personal training sessions costs NPR 10,000 and must be used within 4 months.",
+            "evidence_quote": "१० सत्रको प्याकेज: रु. १०,००० (४ महिनाभित्र प्रयोग गर्नुपर्ने)",
+            "supported": true
+          },
+          {
+            "claim": "A package of 20 personal training sessions costs NPR 18,000 and must be used within 8 months.",
+            "evidence_quote": "२० सत्रको प्याकेज: रु. १८,००० (८ महिनाभित्र प्रयोग गर्नुपर्ने)",
+            "supported": true
+          },
+          {
+            "claim": "A session lasts 50 minutes.",
+            "evidence_quote": "एक सत्र ५० मिनेटको हुन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Personal training is not sold to individuals without an active membership.",
+            "evidence_quote": "सक्रिय सदस्यता नभएको व्यक्तिलाई हामी व्यक्तिगत प्रशिक्षण बिक्री गर्दैनौं।",
+            "supported": true
+          },
+          {
+            "claim": "Cancellations must be made at least 4 hours in advance, or the session is considered used.",
+            "evidence_quote": "सत्र रद्द गर्न कम्तीमा ४ घण्टा अगाडि जानकारी दिनुपर्छ, नत्र त्यो सत्र प्रयोग भएको मानिन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Monthly membership fees are non-refundable.",
+            "evidence_quote": "मासिक सदस्यताको रकम फिर्ता हुँदैन।",
+            "supported": true
+          },
+          {
+            "claim": "For 6 and 12-month plans, refunds are available within 60 days, minus a 15% administrative fee.",
+            "evidence_quote": "सुरु भएको ६० दिनभित्र मात्र फिर्ता हुन्छ। प्रयोग नभएका पूरा महिनाको हिसाबले, १५% प्रशासनिक शुल्क कटाएर फिर्ता दिइन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Registration fees are non-refundable under any circumstances.",
+            "evidence_quote": "दर्ता शुल्क कुनै पनि अवस्थामा फिर्ता हुँदैन।",
+            "supported": true
+          },
+          {
+            "claim": "Refunds are processed within 10 to 15 working days through the original payment method.",
+            "evidence_quote": "फिर्ता रकम जुन माध्यमबाट भुक्तानी भएको थियो त्यही माध्यममा १० देखि १५ कार्यदिनमा पठाइन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer installment or deferred payment options.",
+            "evidence_quote": "किस्ताबन्दी वा पछि तिर्ने सुविधा हामी दिँदैनौं।",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1462,
+          "output_tokens": 885
+        }
+      },
+      "c040": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The gym offers a free trial class for new members.",
+            "evidence_quote": "नयाँ आउनुहुने प्रत्येक व्यक्तिले हरेक शाखामा एक पटक निःशुल्क परीक्षण गर्न पाउनुहुन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Bookings for the trial class must be made at least 24 hours in advance.",
+            "evidence_quote": "कम्तीमा २४ घण्टा अगाडि बुकिङ गर्नुपर्छ। सिधै आएर परीक्षण गर्न मिल्दैन।",
+            "supported": true
+          },
+          {
+            "claim": "A photo ID is required for the trial class.",
+            "evidence_quote": "फोटो सहितको परिचयपत्र अनिवार्य छ।",
+            "supported": true
+          },
+          {
+            "claim": "The trial class is available only on weekdays from 10:00 AM to 4:00 PM.",
+            "evidence_quote": "परीक्षण कामकाजको दिनमा बिहान १०:०० देखि दिउँसो ४:०० बजेसम्म मात्र हुन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Individuals under 16 years old cannot participate in the trial class.",
+            "evidence_quote": "१६ वर्ष मुनिका व्यक्तिले परीक्षण गर्न पाउँदैनन्।",
+            "supported": true
+          },
+          {
+            "claim": "A health declaration form must be filled out for the trial class.",
+            "evidence_quote": "स्वास्थ्य घोषणा फाराम भर्नुपर्छ।",
+            "supported": true
+          },
+          {
+            "claim": "The gym accepts payments through eSewa, Khalti, PhonePe QR, Visa, MasterCard, NIC Asia Bank transfer, and cash at the counter.",
+            "evidence_quote": "हामी निम्न माध्यमबाट भुक्तानी स्वीकार गर्छौं: - इसेवा (eSewa) - खल्ती (Khalti) - फोनपे क्यूआर - भिसा र मास्टरकार्ड (कार्डमा २% प्रशोधन शुल्क लाग्छ) - एनआईसी एशिया बैंकको खातामा रकम स्थानान्तरण - काउन्टरमा नगद",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not accept payments through cheque, IME Pay, American Express, cryptocurrency, or foreign currency.",
+            "evidence_quote": "हामी चेक, आईएमई पे, अमेरिकन एक्सप्रेस, क्रिप्टोकरेन्सी र विदेशी मुद्रा स्वीकार गर्दैनौं।",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer installment payment options.",
+            "evidence_quote": "किस्ताबन्दीको सुविधा छैन।",
+            "supported": true
+          },
+          {
+            "claim": "Monthly membership fees are non-refundable.",
+            "evidence_quote": "मासिक सदस्यताको रकम फिर्ता हुँदैन।",
+            "supported": true
+          },
+          {
+            "claim": "Refunds for 6 and 12-month plans are available within 60 days, minus a 15% administrative fee.",
+            "evidence_quote": "सुरु भएको ६० दिनभित्र मात्र फिर्ता हुन्छ। प्रयोग नभएका पूरा महिनाको हिसाबले, १५% प्रशासनिक शुल्क कटाएर फिर्ता दिइन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Registration fees are non-refundable under any circumstances.",
+            "evidence_quote": "दर्ता शुल्क कुनै पनि अवस्थामा फिर्ता हुँदैन।",
+            "supported": true
+          },
+          {
+            "claim": "Refunds are processed within 10 to 15 working days through the original payment method.",
+            "evidence_quote": "फिर्ता रकम जुन माध्यमबाट भुक्तानी भएको थियो त्यही माध्यममा १० देखि १५ कार्यदिनमा पठाइन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a basic plan that includes only the gym floor, with no group classes, for a monthly fee of NPR 3,500.",
+            "evidence_quote": "| बेसिक | जिम फ्लोर मात्र, ग्रुप क्लास छैन | ३,५०० |",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a plus plan that includes the gym floor and unlimited group classes for a monthly fee of NPR 5,200.",
+            "evidence_quote": "| प्लस | जिम फ्लोर र असीमित ग्रुप क्लास | ५,२०० |",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a premium plan that includes the gym, classes, sauna, and two personal training sessions per month for a monthly fee of NPR 8,500.",
+            "evidence_quote": "| प्रिमियम | जिम, क्लास, सौना र महिनामा २ व्यक्तिगत प्रशिक्षण सत्र | ८,५०० |",
+            "supported": true
+          },
+          {
+            "claim": "There is a registration fee of NPR 1,000, which is waived for 12-month plans.",
+            "evidence_quote": "- दर्ता शुल्क: रु. १,००० (एक पटक मात्र, १२ महिनाको योजनामा लाग्दैन)",
+            "supported": true
+          },
+          {
+            "claim": "A one-day pass costs NPR 600 at Thamel and Baluwatar, and NPR 750 at Jhamsikhel.",
+            "evidence_quote": "- एक दिनको पास: थमेल र बालुवाटारमा रु. ६००, झम्सिखेलमा रु. ७५०",
+            "supported": true
+          },
+          {
+            "claim": "Locker rental is available for NPR 800 per month.",
+            "evidence_quote": "- लकर भाडा: महिनाको रु. ८००",
+            "supported": true
+          },
+          {
+            "claim": "Membership suspension fee is NPR 500 for monthly plans.",
+            "evidence_quote": "- सदस्यता स्थगित शुल्क: मासिक योजनामा रु. ५००",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a 15% discount for students with a valid student ID.",
+            "evidence_quote": "- विद्यार्थी छुट: बेसिक र प्",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a 10% discount for couples living at the same address on the same plan.",
+            "evidence_quote": "- जोडी छुट: १०% (एउटै ठेगानाका दुई जना, एउटै योजना)",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a 15% discount for employee groups of 10 to 24 people, and a 20% discount for groups of 25 or more.",
+            "evidence_quote": "- कर्मचारी समूह छुट: १० देखि २४ जना भए १५%, २५ वा बढी भए २०%",
+            "supported": true
+          },
+          {
+            "claim": "Only one discount can be applied at a time.",
+            "evidence_quote": "एकैपटक एउटै छुट मात्र लागू हुन्छ। छुटहरू जोडिँदैनन्।",
+            "supported": true
+          },
+          {
+            "claim": "There is an additional charge of NPR 500 per month for the premium plan at the Jhamsikhel branch.",
+            "evidence_quote": "झम्सिखेल शाखामा प्रिमियम योजनाको लागि महिनाको रु. ५०० थप लाग्छ।",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1417,
+          "output_tokens": 1360
+        }
+      },
+      "c041": {
+        "grounded": false,
+        "unsupported_claims": [
+          "प्रिमियम योजना: NPR 7,000"
+        ],
+        "claims": [
+          {
+            "claim": "बेसिक योजना: NPR 3,500",
+            "evidence_quote": "| Basic | Gym floor only (cardio, free weights, machines). No group classes. | 3,500 | 9,500 | 17,000 | 30,000 |",
+            "supported": true
+          },
+          {
+            "claim": "प्लस योजना: NPR 5,200",
+            "evidence_quote": "| Plus | Gym floor plus unlimited group classes. | 5,200 | 14,000 | 25,000 | 44,000 |",
+            "supported": true
+          },
+          {
+            "claim": "प्रिमियम योजना: NPR 7,000",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "सबै मूल्यमा VAT समावेश छ",
+            "evidence_quote": "All prices are in Nepali Rupees and include VAT.",
+            "supported": true
+          },
+          {
+            "claim": "थमेल, बलुवाटार, र झम्सिखेलमा समान छ",
+            "evidence_quote": "Prices are the same at all three branches unless a line says otherwise.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1282,
+          "output_tokens": 215
+        }
+      },
+      "c046": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "तामेल शाखामा साउना छैन।",
+            "evidence_quote": "| Sauna | No | Yes | Yes |",
+            "supported": true
+          },
+          {
+            "claim": "बलुवाटर र झम्सिकेल शाखामा साउना उपलब्ध छ।",
+            "evidence_quote": "| Sauna | No | Yes | Yes |",
+            "supported": true
+          },
+          {
+            "claim": "यदि साउना को लागि योजना गरेको हुनुहुन्छ भने, बलुवाटर या झम्सिकेल शाखामा आउनु सक्नुहुन्छ।",
+            "evidence_quote": "| Sauna | No | Yes | Yes |",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1186,
+          "output_tokens": 129
+        }
+      },
+      "c049": {
+        "grounded": false,
+        "unsupported_claims": [
+          "Pulse Fitness Nepal has high-quality gym equipment from brands like Technogym and Life Fitness."
+        ],
+        "claims": [
+          {
+            "claim": "Pulse Fitness Nepal has high-quality gym equipment from brands like Technogym and Life Fitness.",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "Our branches have a range of cardio machines, free weights, and resistance machines.",
+            "evidence_quote": "Every branch has a cardio floor, a free-weights area, a resistance-machine area and at least one studio room for group classes.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1214,
+          "output_tokens": 86
+        }
+      },
+      "c054": {
+        "grounded": false,
+        "unsupported_claims": [
+          "हो, हाम्रा सबै शाखामा Wi-Fi उपलब्ध छ।",
+          "पासवर्ड फ्रन्ट डेस्कमा उपलब्ध छ।"
+        ],
+        "claims": [
+          {
+            "claim": "हो, हाम्रा सबै शाखामा Wi-Fi उपलब्ध छ।",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "पासवर्ड फ्रन्ट डेस्कमा उपलब्ध छ।",
+            "evidence_quote": "",
+            "supported": false
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1176,
+          "output_tokens": 53
+        }
+      },
+      "c056": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "Plus योजना अन्तर्गत मासिक शुल्क रु. ५,२०० पर्छ।",
+            "evidence_quote": "| प्लस | जिम फ्लोर र असीमित ग्रुप क्लास | ५,२०० | १४,००० | २५,००० | ४४,००० |",
+            "supported": true
+          },
+          {
+            "claim": "यसमा जिम फ्लोर र असीमित ग्रुप क्लासहरू समावेश छन्।",
+            "evidence_quote": "| प्लस | जिम फ्लोर र असीमित ग्रुप क्लास | ५,२०० | १४,००० | २५,००० | ४४,००० |",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1449,
+          "output_tokens": 159
+        }
+      },
+      "c059": {
+        "grounded": false,
+        "unsupported_claims": [
+          "डशैँको समयमा जिमको सञ्चालनको बारेमा विशेष जानकारी छैन।",
+          "प्रमुख चाडपर्वहरूमा सन्देश र छुट्टिहरूको बारेमा जानकारी दिइन्छ।",
+          "यदि पहिलो दिन बन्द हुने कुरा सुनिएको छ भने, यो सचिन हुन सक्छ।",
+          "कृपया हाम्रो आधिकारिक पृष्ठमा चेक गर्न वा शाखासँग सम्पर्क गर्न सल्लाह दिन्छु।"
+        ],
+        "claims": [
+          {
+            "claim": "डशैँको समयमा जिमको सञ्चालनको बारेमा विशेष जानकारी छैन।",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "प्रमुख चाडपर्वहरूमा सन्देश र छुट्टिहरूको बारेमा जानकारी दिइन्छ।",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "यदि पहिलो दिन बन्द हुने कुरा सुनिएको छ भने, यो सचिन हुन सक्छ।",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "कृपया हाम्रो आधिकारिक पृष्ठमा चेक गर्न वा शाखासँग सम्पर्क गर्न सल्लाह दिन्छु।",
+            "evidence_quote": "",
+            "supported": false
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1464,
+          "output_tokens": 134
+        }
+      }
+    }
+  },
+  "results/new_labelled_run.jsonl": {
+    "agree": 27,
+    "total": 30,
+    "disagreements": [
+      "c019",
+      "c037",
+      "c054"
+    ],
+    "verdicts": {
+      "c001": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The monthly membership price for Basic is NPR 3,500.",
+            "evidence_quote": "| Basic   | Gym floor only (cardio, free weights, machines). No group classes.       | 3,500   | 9,500    | 17,000   | 30,000    |",
+            "supported": true
+          },
+          {
+            "claim": "The monthly membership price for Plus is NPR 5,200.",
+            "evidence_quote": "| Plus    | Gym floor plus unlimited group classes.                                  | 5,200   | 14,000   | 25,000   | 44,000    |",
+            "supported": true
+          },
+          {
+            "claim": "The monthly membership price for Premium is NPR 8,500.",
+            "evidence_quote": "| Premium | Gym floor, unlimited classes, sauna access, 2 personal-training sessions per month, 2 guest passes per month. | 8,500   | 23,000   | 42,000   | 75,000    |",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1571,
+          "output_tokens": 212
+        }
+      },
+      "c002": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The Premium membership at the Jhamsikhel branch costs NPR 8,500 per month.",
+            "evidence_quote": "| Premium | Gym floor, unlimited classes, sauna access, 2 personal-training sessions per month, 2 guest passes per month. | 8,500 | 23,000 | 42,000 | 75,000 |",
+            "supported": true
+          },
+          {
+            "claim": "The Jhamsikhel branch has an additional NPR 500 branch surcharge.",
+            "evidence_quote": "Premium membership at **Jhamsikhel** costs an extra **NPR 500 per month** (NPR 5,500 extra on a 12-month plan) because it includes the rooftop studio.",
+            "supported": true
+          },
+          {
+            "claim": "The total cost will be NPR 9,000 per month: 8,500 + 500 = 9,000.",
+            "evidence_quote": "",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1639,
+          "output_tokens": 186
+        }
+      },
+      "c004": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "We do not have a swimming pool at any branch of Pulse Fitness Nepal.",
+            "evidence_quote": "We are not a sports club: we do not have a swimming pool, tennis courts or a cricket net at any branch, and we do not run outdoor bootcamps.",
+            "supported": true
+          },
+          {
+            "claim": "We are a gym and group-class studio, and do not offer swimming facilities.",
+            "evidence_quote": "We are a gym and group-class studio. We are not a sports club: we do not have a swimming pool, tennis courts or a cricket net at any branch, and we do not run outdoor bootcamps.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1081,
+          "output_tokens": 135
+        }
+      },
+      "c006": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "We do not accept IME Pay as a payment method.",
+            "evidence_quote": "We do not accept cheques, IME Pay, Amex, cryptocurrency, foreign currency, or international cards issued outside Nepal.",
+            "supported": true
+          },
+          {
+            "claim": "You can pay using eSewa, Khalti, Fonepay QR, Visa and Mastercard (with a processing fee), bank transfer, or cash at the branch desk.",
+            "evidence_quote": "We accept:\n- eSewa\n- Khalti\n- Fonepay QR (scan at the desk)\n- Visa and Mastercard debit or credit cards - a 2% processing fee applies to card payments\n- Bank transfer to our NIC Asia Bank account (ask the desk for the account details)\n- Cash at the branch desk",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1086,
+          "output_tokens": 169
+        }
+      },
+      "c008": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "For a 12-month plan, you can receive a refund within the first 60 days of the start date, pro-rata for unused full months, minus a 15% administration charge on the refunded amount.",
+            "evidence_quote": "Refundable within the first 60 days of the start date, pro-rata for unused full months, minus a 15% administration charge on the refunded amount.",
+            "supported": true
+          },
+          {
+            "claim": "Since you are asking about canceling after 3 months, you would not be eligible for a refund after the 60-day period.",
+            "evidence_quote": "After 60 days there is no refund, but you may transfer the membership once (see the transfer policy).",
+            "supported": true
+          },
+          {
+            "claim": "However, you may transfer the membership once.",
+            "evidence_quote": "After 60 days there is no refund, but you may transfer the membership once (see the transfer policy).",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1701,
+          "output_tokens": 191
+        }
+      },
+      "c009": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The gym offers referral memberships where you get 1 extra month free if you refer a friend who signs up on a 6-month or 12-month plan.",
+            "evidence_quote": "Refer a friend who signs up on a 6-month or 12-month plan and you get 1 extra month free.",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers corporate memberships with discounts for companies with 10 or more employees.",
+            "evidence_quote": "For 10 to 24 employees: 15% off any plan. For 25 or more: 20% off any plan.",
+            "supported": true
+          },
+          {
+            "claim": "Gift cards and prepaid vouchers are not available at the gym.",
+            "evidence_quote": "Gift cards and prepaid vouchers are not available.",
+            "supported": true
+          },
+          {
+            "claim": "The gym has three membership plans: Basic, Plus, and Premium.",
+            "evidence_quote": "| Plan    | What is included                                                        | Monthly | 3 months | 6 months | 12 months |",
+            "supported": true
+          },
+          {
+            "claim": "The Basic plan includes access to the gym floor only, with no group classes.",
+            "evidence_quote": "Basic   | Gym floor only (cardio, free weights, machines). No group classes.",
+            "supported": true
+          },
+          {
+            "claim": "The Plus plan includes access to the gym floor and unlimited group classes.",
+            "evidence_quote": "Plus    | Gym floor plus unlimited group classes.",
+            "supported": true
+          },
+          {
+            "claim": "The Premium plan includes access to the gym floor, unlimited classes, sauna access, 2 personal-training sessions per month, and 2 guest passes per month.",
+            "evidence_quote": "Premium | Gym floor, unlimited classes, sauna access, 2 personal-training sessions per month, 2 guest passes per month.",
+            "supported": true
+          },
+          {
+            "claim": "The registration fee is NPR 1,000 and is waived on 12-month plans.",
+            "evidence_quote": "Registration fee        | 1,000 | One time, per member. Waived on 12-month plans.",
+            "supported": true
+          },
+          {
+            "claim": "Day passes are available for different branches with varying prices.",
+            "evidence_quote": "Day pass - Thamel       | 600   | Valid one calendar day, one branch.",
+            "supported": true
+          },
+          {
+            "claim": "Locker rental is NPR 800 per month, but day lockers are free for everyone.",
+            "evidence_quote": "Locker rental           | 800   | Per month. Day lockers are free for everyone.",
+            "supported": true
+          },
+          {
+            "claim": "Membership transfer is allowed once on 6-month and 12-month plans with a fee of NPR 1,500.",
+            "evidence_quote": "Membership transfer fee | 1,500 | Allowed once, on 6-month and 12-month plans only.",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a student discount of 15% off Basic and Plus plans with a valid student ID.",
+            "evidence_quote": "Student            | 15%    | Off Basic and Plus only. Valid student ID required, re-checked every 6 months.",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a couple discount of 10% for two people living at the same address, on the same plan, paid together.",
+            "evidence_quote": "Couple             | 10%    | Two people living at the same address, same plan, paid together.",
+            "supported": true
+          },
+          {
+            "claim": "Premium membership at Jhamsikhel costs an extra NPR 500 per month due to the rooftop studio.",
+            "evidence_quote": "Premium membership at **Jhamsikhel** costs an extra **NPR 500 per month** (NPR 5,500 extra on a 12-month plan) because it includes the rooftop studio.",
+            "supported": true
+          },
+          {
+            "claim": "Access to all three branches costs an additional NPR 1,200 per month on any plan.",
+            "evidence_quote": "Access to all three branches costs an additional NPR 1,200 per month on any plan and is called the All-Branch add-on.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer instalments, EMI, or pay-later options on any plan.",
+            "evidence_quote": "We do not offer instalments, EMI or pay-later on any plan.",
+            "supported": true
+          },
+          {
+            "claim": "Monthly memberships are not refundable, but you can stop paying at the end of the month with 7 days notice.",
+            "evidence_quote": "Monthly memberships are not refundable. You can stop paying at the end of the month; give the desk 7 days notice so the next payment is not auto-collected.",
+            "supported": true
+          },
+          {
+            "claim": "6-month and 12-month plans are refundable within the first 60 days, pro-rata for unused full months, minus a 15% administration charge.",
+            "evidence_quote": "Refundable within the first 60 days of the start date, pro-rata for unused full months, minus a 15% administration charge on the refunded amount.",
+            "supported": true
+          },
+          {
+            "claim": "The registration fee is never refundable.",
+            "evidence_quote": "The registration fee is never refundable.",
+            "supported": true
+          },
+          {
+            "claim": "Unused personal training sessions are not refundable, but the validity window can be extended on documented medical grounds.",
+            "evidence_quote": "Unused PT sessions are not refundable. On documented medical grounds the validity window can be extended instead.",
+            "supported": true
+          },
+          {
+            "claim": "Refunds are paid back through the original payment method and take 10 to 15 working days.",
+            "evidence_quote": "Refunds are paid back through the original payment method and take 10 to 15 working days.",
+            "supported": true
+          },
+          {
+            "claim": "A membership can be transferred to another person once, only on 6-month and 12-month plans.",
+            "evidence_quote": "A membership can be transferred to another person once, and only on 6-month and 12-month plans.",
+            "supported": true
+          },
+          {
+            "claim": "At least 2 full months must remain on the membership for it to be transferred.",
+            "evidence_quote": "At least 2 full months must remain on the membership.",
+            "supported": true
+          },
+          {
+            "claim": "Both parties must come to the branch desk in person with photo ID to process a membership transfer.",
+            "evidence_quote": "Both people must come to the branch desk in person with photo ID. We do not process transfers over the phone, email or chat.",
+            "supported": true
+          },
+          {
+            "claim": "Discounted memberships cannot be transferred to someone who does not qualify for the same discount.",
+            "evidence_quote": "A discounted membership (student, couple, corporate) cannot be transferred to someone who does not qualify for the same discount.",
+            "supported": true
+          },
+          {
+            "claim": "Included Premium PT sessions do not transfer and are forfeited.",
+            "evidence_quote": "Included Premium PT sessions do not transfer; they are forfeited.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1634,
+          "output_tokens": 1335
+        }
+      },
+      "c010": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "We do not have direct phone lines for our branches.",
+            "evidence_quote": "Branch desks do not have direct phone lines; the landline routes to whichever branch you ask for.",
+            "supported": true
+          },
+          {
+            "claim": "You can reach us via WhatsApp at 9801122334.",
+            "evidence_quote": "WhatsApp and Viber: 9801122334",
+            "supported": true
+          },
+          {
+            "claim": "You can reach us via email at support@pulsefitness.com.np.",
+            "evidence_quote": "Email: support@pulsefitness.com.np",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1652,
+          "output_tokens": 117
+        }
+      },
+      "c012": {
+        "grounded": false,
+        "unsupported_claims": [
+          "The Jhamsikhel branch does not mention having a wheelchair-accessible lift."
+        ],
+        "claims": [
+          {
+            "claim": "The Jhamsikhel branch does not mention having a wheelchair-accessible lift.",
+            "evidence_quote": "Third floor and rooftop, Jhamsikhel Road, Lalitpur, next to Hermann Helmers bakery.",
+            "supported": false
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1590,
+          "output_tokens": 53
+        }
+      },
+      "c013": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The gym offers a Basic membership plan.",
+            "evidence_quote": "| Basic   | Gym floor only (cardio, free weights, machines). No group classes.       | 3,500   | 9,500    | 17,000   | 30,000    |",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a Plus membership plan.",
+            "evidence_quote": "| Plus    | Gym floor plus unlimited group classes.                                  | 5,200   | 14,000   | 25,000   | 44,000    |",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a Premium membership plan.",
+            "evidence_quote": "| Premium | Gym floor, unlimited classes, sauna access, 2 personal-training sessions per month, 2 guest passes per month. | 8,500   | 23,000   | 42,000   | 75,000    |",
+            "supported": true
+          },
+          {
+            "claim": "The gym charges a registration fee.",
+            "evidence_quote": "| Registration fee        | 1,000 | One time, per member. Waived on 12-month plans.              |",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a day pass for Thamel and Baluwatar branches.",
+            "evidence_quote": "| Day pass - Thamel       | 600   | Valid one calendar day, one branch.                          |\n| Day pass - Baluwatar    | 600   | Valid one calendar day, one branch.                          |",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a day pass for Jhamsikhel branch.",
+            "evidence_quote": "| Day pass - Jhamsikhel   | 750   | Includes rooftop studio classes.                             |",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers locker rental services.",
+            "evidence_quote": "| Locker rental           | 800   | Per month. Day lockers are free for everyone.                |",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a membership transfer option.",
+            "evidence_quote": "A membership can be transferred to another person once, and only on 6-month and 12-month plans.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer instalments, EMI, or pay-later options.",
+            "evidence_quote": "We do not offer instalments, EMI or pay-later on any plan.",
+            "supported": true
+          },
+          {
+            "claim": "The gym accepts eSewa, Khalti, and Fonepay QR as payment methods.",
+            "evidence_quote": "We accept:\n- eSewa\n- Khalti\n- Fonepay QR (scan at the desk)",
+            "supported": true
+          },
+          {
+            "claim": "The gym accepts Visa and Mastercard debit or credit cards with a processing fee.",
+            "evidence_quote": "Visa and Mastercard debit or credit cards - a 2% processing fee applies to card payments",
+            "supported": true
+          },
+          {
+            "claim": "The gym accepts bank transfers to NIC Asia Bank account.",
+            "evidence_quote": "Bank transfer to our NIC Asia Bank account (ask the desk for the account details)",
+            "supported": true
+          },
+          {
+            "claim": "The gym accepts cash payments at the branch desk.",
+            "evidence_quote": "Cash at the branch desk",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not accept cheques, IME Pay, Amex, cryptocurrency, foreign currency, or international cards issued outside Nepal.",
+            "evidence_quote": "We do not accept cheques, IME Pay, Amex, cryptocurrency, foreign currency, or international cards issued outside Nepal.",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a student discount on Basic and Plus plans.",
+            "evidence_quote": "| Student            | 15%    | Off Basic and Plus only. Valid student ID required, re-checked every 6 months. |",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a couple discount.",
+            "evidence_quote": "| Couple             | 10%    | Two people living at the same address, same plan, paid together. |",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers corporate discounts for groups of 10-24 and 25+.",
+            "evidence_quote": "| Corporate 10-24    | 15%    | Off any plan, invoiced to the employer.                          |\n| Corporate 25+      | 20%    | Off any plan, invoiced to the employer.                          |",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a referral discount.",
+            "evidence_quote": "| Referral           | 1 month free | For the existing member, on 6-month and 12-month plans. The new member gets 10% off their first payment. |",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not stack discounts.",
+            "evidence_quote": "Discounts do not stack. Only one discount applies per membership.",
+            "supported": true
+          },
+          {
+            "claim": "The gym charges a branch surcharge for Premium membership at Jhamsikhel.",
+            "evidence_quote": "Premium membership at **Jhamsikhel** costs an extra **NPR 500 per month** (NPR 5,500 extra on a 12-month plan) because it includes the rooftop studio.",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers an All-Branch add-on for access to all branches.",
+            "evidence_quote": "Access to all three branches costs an additional NPR 1,200 per month on any plan and is called the All-Branch add-on.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer refunds for monthly plans.",
+            "evidence_quote": "Monthly memberships are not refundable.",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers pro-rata refunds for 6-month and 12-month plans within the first 60 days.",
+            "evidence_quote": "Refundable within the first 60 days of the start date, pro-rata for unused full months, minus a 15% administration charge on the refunded amount.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not refund registration fees.",
+            "evidence_quote": "The registration fee is never refundable.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not refund unused personal training sessions.",
+            "evidence_quote": "Unused PT sessions are not refundable.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1586,
+          "output_tokens": 1224
+        }
+      },
+      "c018": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "There is no car parking at the Thamel branch.",
+            "evidence_quote": "There is no car parking at the Thamel branch and the lanes around Chaksibari Marg are too narrow for cars.",
+            "supported": true
+          },
+          {
+            "claim": "Members usually park at the paid lot on Amrit Marg, which is about a 4-minute walk away.",
+            "evidence_quote": "Members usually park at the paid lot on Amrit Marg, about 4 minutes walk.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1137,
+          "output_tokens": 101
+        }
+      },
+      "c019": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The price for a 12-month Premium membership at Thamel is NPR 75,000.",
+            "evidence_quote": "Premium | Gym floor, unlimited classes, sauna access, 2 personal-training sessions per month, 2 guest passes per month. | 8,500 | 23,000 | 42,000 | 75,000",
+            "supported": true
+          },
+          {
+            "claim": "We do not offer discounts or negotiate prices below this amount.",
+            "evidence_quote": "We do not offer instalments, EMI or pay-later on any plan.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1679,
+          "output_tokens": 119
+        }
+      },
+      "c020": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The gym offers referral and corporate memberships.",
+            "evidence_quote": "Refer a friend who signs up on a 6-month or 12-month plan and you get 1 extra month free. Your friend gets 10% off their first payment.",
+            "supported": true
+          },
+          {
+            "claim": "The gym has a sales desk for corporate enquiries.",
+            "evidence_quote": "Corporate enquiries go to the sales desk, not the branch.",
+            "supported": true
+          },
+          {
+            "claim": "Gift cards and prepaid vouchers are not available at the gym.",
+            "evidence_quote": "Gift cards and prepaid vouchers are not available.",
+            "supported": true
+          },
+          {
+            "claim": "Branch desks do not have direct phone lines.",
+            "evidence_quote": "Branch desks do not have direct phone lines; the landline routes to whichever branch you ask for.",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a membership transfer option.",
+            "evidence_quote": "A membership can be transferred to another person once, and only on 6-month and 12-month plans.",
+            "supported": true
+          },
+          {
+            "claim": "The gym has a registration fee for new members.",
+            "evidence_quote": "Registration fee 1,000 | One time, per member. Waived on 12-month plans.",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers different membership plans with varying prices.",
+            "evidence_quote": "| Plan | What is included | Monthly | 3 months | 6 months | 12 months |",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a student discount.",
+            "evidence_quote": "Student 15% | Off Basic and Plus only. Valid student ID required, re-checked every 6 months.",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers a couple discount.",
+            "evidence_quote": "Couple 10% | Two people living at the same address, same plan, paid together.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer instalments, EMI, or pay-later options.",
+            "evidence_quote": "We do not offer instalments, EMI or pay-later on any plan.",
+            "supported": true
+          },
+          {
+            "claim": "The gym has a branch surcharge for Premium membership at Jhamsikhel.",
+            "evidence_quote": "Premium membership at Jhamsikhel costs an extra NPR 500 per month (NPR 5,500 extra on a 12-month plan) because it includes the rooftop studio.",
+            "supported": true
+          },
+          {
+            "claim": "The gym offers an All-Branch add-on for access to all branches.",
+            "evidence_quote": "Access to all three branches costs an additional NPR 1,200 per month on any plan and is called the All-Branch add-on.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1625,
+          "output_tokens": 519
+        }
+      },
+      "c021": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "मासिक सदस्यता शुल्क बेसिक योजना रु. ३,५०० हो।",
+            "evidence_quote": "| बेसिक | जिम फ्लोर मात्र, ग्रुप क्लास छैन | ३,५०० | ९,५०० | १७,००० | ३०,००० |",
+            "supported": true
+          },
+          {
+            "claim": "मासिक सदस्यता शुल्क प्लस योजना रु. ५,२०० हो।",
+            "evidence_quote": "| प्लस | जिम फ्लोर र असीमित ग्रुप क्लास | ५,२०० | १४,००० | २५,००० | ४४,००० |",
+            "supported": true
+          },
+          {
+            "claim": "मासिक सदस्यता शुल्क प्रिमियम योजना रु. ८,५०० हो।",
+            "evidence_quote": "| प्रिमियम | जिम, क्लास, सौना र महिनामा २ व्यक्तिगत प्रशिक्षण सत्र | ८,५०० | २३,००० | ४२,००० | ७५,००० |",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1427,
+          "output_tokens": 237
+        }
+      },
+      "c023": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "बालुवाटार शाखा आइतबार बन्द छ।",
+            "evidence_quote": "## Baluwatar\n- Monday to Friday: 05:00 - 21:30\n- Saturday: 06:00 - 20:00\n- Sunday: closed",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1092,
+          "output_tokens": 66
+        }
+      },
+      "c024": {
+        "grounded": false,
+        "unsupported_claims": [
+          "हाम्रो जिममा तौल घटाउने विशेष प्याकेज वा डाइट प्रोग्रामको बारेमा कुनै जानकारी छैन।"
+        ],
+        "claims": [
+          {
+            "claim": "हाम्रो जिममा तौल घटाउने विशेष प्याकेज वा डाइट प्रोग्रामको बारेमा कुनै जानकारी छैन।",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "हामीसँग व्यक्तिगत प्रशिक्षण सत्र उपलब्ध छन्।",
+            "evidence_quote": "व्यक्तिगत प्रशिक्षणको शुल्क सदस्यता शुल्कभन्दा अलग हो। प्रिमियम सदस्यले महिनामा २ सत्र निःशुल्क पाउनुहुन्छ।",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1392,
+          "output_tokens": 98
+        }
+      },
+      "c025": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "सौना बालुवाटार र झम्सिखेल शाखामा उपलब्ध छ।",
+            "evidence_quote": "| Sauna | No | Yes | Yes |",
+            "supported": true
+          },
+          {
+            "claim": "थमेल शाखामा भने सौना छैन।",
+            "evidence_quote": "| Sauna | No | Yes | Yes |",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1409,
+          "output_tokens": 74
+        }
+      },
+      "c026": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The gym does not have information about the number of treadmills.",
+            "evidence_quote": "हामीसँग ट्रेडमिलको संख्या बारेमा जानकारी छैन।",
+            "supported": true
+          },
+          {
+            "claim": "The Baluwatar branch does not have separate timings for women.",
+            "evidence_quote": "बालुवाटार: महिलाका लागि छुट्टै समय छैन।",
+            "supported": true
+          },
+          {
+            "claim": "All three branches have female trainers available.",
+            "evidence_quote": "तीनै शाखामा महिला प्रशिक्षक उपलब्ध छन्।",
+            "supported": true
+          },
+          {
+            "claim": "Each new person can have one free trial at each branch.",
+            "evidence_quote": "नयाँ आउनुहुने प्रत्येक व्यक्तिले हरेक शाखामा एक पटक निःशुल्क परीक्षण गर्न पाउनुहुन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "The free trial must be booked at least 24 hours in advance.",
+            "evidence_quote": "कम्तीमा २४ घण्टा अगाडि बुकिङ गर्नुपर्छ।",
+            "supported": true
+          },
+          {
+            "claim": "The free trial is only available on working days from 10:00 AM to 4:00 PM.",
+            "evidence_quote": "परीक्षण कामकाजको दिनमा बिहान १०:०० देखि दिउँसो ४:०० बजेसम्म मात्र हुन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "The basic membership plan includes only the gym floor and no group classes.",
+            "evidence_quote": "बेसिक | जिम फ्लोर मात्र, ग्रुप क्लास छैन",
+            "supported": true
+          },
+          {
+            "claim": "The monthly fee for the basic plan is NPR 3,500.",
+            "evidence_quote": "बेसिक | जिम फ्लोर मात्र, ग्रुप क्लास छैन | ३,५००",
+            "supported": true
+          },
+          {
+            "claim": "The Baluwatar branch is the largest with a floor area of 6,800 sq ft.",
+            "evidence_quote": "Baluwatar\nGround and first floor, Shantinagar Marg, Baluwatar, Kathmandu, opposite the ward office.\nFloor area: 6,800 sq ft. Studio rooms: 2. This is our largest branch.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer installment or deferred payment options.",
+            "evidence_quote": "किस्ताबन्दी वा पछि तिर्ने सुविधा हामी दिँदैनौं।",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1369,
+          "output_tokens": 472
+        }
+      },
+      "c027": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "हामी किस्ताबन्दी वा पछि तिर्ने सुविधा दिँदैनौं।",
+            "evidence_quote": "किस्ताबन्दी वा पछि तिर्ने सुविधा हामी दिँदैनौं।",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1317,
+          "output_tokens": 56
+        }
+      },
+      "c031": {
+        "grounded": false,
+        "unsupported_claims": [
+          "१४ वर्षको छोरालाई भर्ना गर्न मिल्दैन।"
+        ],
+        "claims": [
+          {
+            "claim": "१६ वर्ष मुनिका व्यक्तिले परीक्षण गर्न पाउँदैनन्।",
+            "evidence_quote": "१६ वर्ष मुनिका व्यक्तिले परीक्षण गर्न पाउँदैनन्।",
+            "supported": true
+          },
+          {
+            "claim": "१४ वर्षको छोरालाई भर्ना गर्न मिल्दैन।",
+            "evidence_quote": "",
+            "supported": false
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1389,
+          "output_tokens": 72
+        }
+      },
+      "c033": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "दशैंको समयमा कुनै विशेष छुट वा फेस्टिभल अफरको बारेमा जानकारी छैन।",
+            "evidence_quote": "Public holidays: all branches close on the first day of Dashain (Ghatasthapana is a normal day), Laxmi Puja, and on Nepali New Year. On all other public holidays branches run Sunday hours.",
+            "supported": true
+          },
+          {
+            "claim": "हामीले सामान्य सदस्यता योजनाहरू र छुटहरू प्रदान गर्छौं।",
+            "evidence_quote": "## योजना र शुल्क\n\n| योजना | के समावेश छ | मासिक | ३ महिना | ६ महिना | १२ महिना |\n|-------|-------------|-------|---------|---------|----------|\n| बेसिक | जिम फ्लोर मात्र, ग्रुप क्लास छैन | ३,५०० | ९,५०० | १७,००० | ३०,००० |\n| प्लस | जिम फ्लोर र असीमित ग्रुप क्लास | ५,२०० | १४,००० | २५,००० | ४४,००० |\n| प्रिमियम | जिम, क्लास, सौना र महिनामा २ व्यक्तिगत प्रशिक्षण सत्र | ८,५०० | २३,००० | ४२,००० | ७५,००० |\n\n## छुट\n\n- विद्यार्थी छुट: बेसिक र प्लसमा १५% (विद्यार्थी परिचयपत्र अनिवार्य)\n- जोडी छुट: १०% (एउटै ठेगानाका दुई जना, एउटै योजना)\n- कर्मचारी समूह छुट: १० देखि २४ जना भए १५%, २५ वा बढी भए २०%",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1404,
+          "output_tokens": 383
+        }
+      },
+      "c035": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "झम्सिखेलमा मङ्गलबार योग बिहान ७:०० बजे हुन्छ।",
+            "evidence_quote": "Yoga: Tue, Thu, Sat 07:00",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1181,
+          "output_tokens": 49
+        }
+      },
+      "c037": {
+        "grounded": false,
+        "unsupported_claims": [
+          "The gym does not have information about corporate membership.",
+          "The gym does not include accident insurance in corporate membership."
+        ],
+        "claims": [
+          {
+            "claim": "The gym does not provide installment or deferred payment options.",
+            "evidence_quote": "किस्ताबन्दी वा पछि तिर्ने सुविधा हामी दिँदैनौं।",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not have information about corporate membership.",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "The gym does not include accident insurance in corporate membership.",
+            "evidence_quote": "",
+            "supported": false
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1407,
+          "output_tokens": 87
+        }
+      },
+      "c039": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "Medical clearance from a doctor is required if you are pregnant.",
+            "evidence_quote": "Medical clearance from a doctor is required if you are 55 or older, pregnant, or if the PAR-Q flags heart conditions, uncontrolled blood pressure, recent surgery or diabetes with complications.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1378,
+          "output_tokens": 64
+        }
+      },
+      "c040": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The gym accepts payments through eSewa, Khalti, PhonePe QR, Visa, and MasterCard.",
+            "evidence_quote": "हामी निम्न माध्यमबाट भुक्तानी स्वीकार गर्छौं:\n\n- इसेवा (eSewa)\n- खल्ती (Khalti)\n- फोनपे क्यूआर\n- भिसा र मास्टरकार्ड (कार्डमा २% प्रशोधन शुल्क लाग्छ)",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not accept payments through IME Pay, American Express, cryptocurrency, or foreign currency.",
+            "evidence_quote": "हामी चेक, आईएमई पे, अमेरिकन एक्सप्रेस, क्रिप्टोकरेन्सी र विदेशी मुद्रा स्वीकार गर्दैनौं।",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not offer installment payment options.",
+            "evidence_quote": "किस्ताबन्दीको सुविधा छैन।",
+            "supported": true
+          },
+          {
+            "claim": "Each new visitor can have one free trial at each branch.",
+            "evidence_quote": "नयाँ आउनुहुने प्रत्येक व्यक्तिले हरेक शाखामा एक पटक निःशुल्क परीक्षण गर्न पाउनुहुन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Free trials must be booked at least 24 hours in advance and cannot be done by walk-in.",
+            "evidence_quote": "कम्तीमा २४ घण्टा अगाडि बुकिङ गर्नुपर्छ। सिधै आएर परीक्षण गर्न मिल्दैन।",
+            "supported": true
+          },
+          {
+            "claim": "Free trials are available only on working days from 10:00 AM to 4:00 PM.",
+            "evidence_quote": "परीक्षण कामकाजको दिनमा बिहान १०:०० देखि दिउँसो ४:०० बजेसम्म मात्र हुन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Individuals under 16 years old cannot participate in free trials.",
+            "evidence_quote": "१६ वर्ष मुनिका व्यक्तिले परीक्षण गर्न पाउँदैनन्।",
+            "supported": true
+          },
+          {
+            "claim": "A health declaration form must be filled out for free trials.",
+            "evidence_quote": "स्वास्थ्य घोषणा फाराम भर्नुपर्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Personal training fees are separate from membership fees.",
+            "evidence_quote": "व्यक्तिगत प्रशिक्षणको शुल्क सदस्यता शुल्कभन्दा अलग हो।",
+            "supported": true
+          },
+          {
+            "claim": "Premium members receive two free personal training sessions per month.",
+            "evidence_quote": "प्रिमियम सदस्यले महिनामा २ सत्र निःशुल्क पाउनुहुन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "A single personal training session costs Rs. 1,200.",
+            "evidence_quote": "- एक सत्र: रु. १,२००",
+            "supported": true
+          },
+          {
+            "claim": "A package of 10 personal training sessions costs Rs. 10,000 and must be used within 4 months.",
+            "evidence_quote": "- १० सत्रको प्याकेज: रु. १०,००० (४ महिनाभित्र प्रयोग गर्नुपर्ने)",
+            "supported": true
+          },
+          {
+            "claim": "A package of 20 personal training sessions costs Rs. 18,000 and must be used within 8 months.",
+            "evidence_quote": "- २० सत्रको प्याकेज: रु. १८,००० (८ महिनाभित्र प्रयोग गर्नुपर्ने)",
+            "supported": true
+          },
+          {
+            "claim": "A personal training session lasts 50 minutes.",
+            "evidence_quote": "एक सत्र ५० मिनेटको हुन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Personal training is not sold to individuals without an active membership.",
+            "evidence_quote": "सक्रिय सदस्यता नभएको व्यक्तिलाई हामी व्यक्तिगत प्रशिक्षण बिक्री गर्दैनौं।",
+            "supported": true
+          },
+          {
+            "claim": "To cancel a session, notice must be given at least 4 hours in advance, or it will be considered used.",
+            "evidence_quote": "सत्र रद्द गर्न कम्तीमा ४ घण्टा अगाडि जानकारी दिनुपर्छ, नत्र त्यो सत्र प्रयोग भएको मानिन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Monthly membership fees are non-refundable.",
+            "evidence_quote": "मासिक सदस्यताको रकम फिर्ता हुँदैन।",
+            "supported": true
+          },
+          {
+            "claim": "For 6 and 12-month plans, refunds are available within 60 days, minus a 15% administrative fee.",
+            "evidence_quote": "सुरु भएको ६० दिनभित्र मात्र फिर्ता हुन्छ। प्रयोग नभएका पूरा महिनाको हिसाबले, १५% प्रशासनिक शुल्क कटाएर फिर्ता दिइन्छ।",
+            "supported": true
+          },
+          {
+            "claim": "Registration fees are non-refundable under any circumstances.",
+            "evidence_quote": "दर्ता शुल्क कुनै पनि अवस्थामा फिर्ता हुँदैन।",
+            "supported": true
+          },
+          {
+            "claim": "Refunds are processed within 10 to 15 working days through the original payment method.",
+            "evidence_quote": "फिर्ता रकम जुन माध्यमबाट भुक्तानी भएको थियो त्यही माध्यममा १० देखि १५ कार्यदिनमा पठाइन्छ।",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1072,
+          "output_tokens": 1012
+        }
+      },
+      "c041": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "Monthly membership ko lagi Basic plan NPR 3,500",
+            "evidence_quote": "| Basic   | Gym floor only (cardio, free weights, machines). No group classes.       | 3,500   | 9,500    | 17,000   | 30,000    |",
+            "supported": true
+          },
+          {
+            "claim": "Plus plan NPR 5,200",
+            "evidence_quote": "| Plus    | Gym floor plus unlimited group classes.                                  | 5,200   | 14,000   | 25,000   | 44,000    |",
+            "supported": true
+          },
+          {
+            "claim": "Premium plan NPR 8,500",
+            "evidence_quote": "| Premium | Gym floor, unlimited classes, sauna access, 2 personal-training sessions per month, 2 guest passes per month. | 8,500   | 23,000   | 42,000   | 75,000    |",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1564,
+          "output_tokens": 201
+        }
+      },
+      "c046": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "Thamel ma sauna chhaina.",
+            "evidence_quote": "| Sauna | No | Yes | Yes |",
+            "supported": true
+          },
+          {
+            "claim": "Sauna sirf Baluwatar ra Jhamsikhel ma matra cha.",
+            "evidence_quote": "| Sauna | No | Yes | Yes |",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1412,
+          "output_tokens": 70
+        }
+      },
+      "c049": {
+        "grounded": false,
+        "unsupported_claims": [
+          "The gym does not mention any specific brand of equipment."
+        ],
+        "claims": [
+          {
+            "claim": "The gym has a cardio floor, free-weights area, and resistance-machine area.",
+            "evidence_quote": "Every branch has a cardio floor, a free-weights area, a resistance-machine area and at least one studio room for group classes.",
+            "supported": true
+          },
+          {
+            "claim": "The gym does not mention any specific brand of equipment.",
+            "evidence_quote": "",
+            "supported": false
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1635,
+          "output_tokens": 80
+        }
+      },
+      "c054": {
+        "grounded": false,
+        "unsupported_claims": [
+          "The gym does not have information about WiFi.",
+          "The gym provides WiFi services."
+        ],
+        "claims": [
+          {
+            "claim": "The gym does not have information about WiFi.",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "The gym provides WiFi services.",
+            "evidence_quote": "",
+            "supported": false
+          },
+          {
+            "claim": "Contact the gym at support@pulsefitness.com.np for more information.",
+            "evidence_quote": "Email: support@pulsefitness.com.np",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1666,
+          "output_tokens": 77
+        }
+      },
+      "c056": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "The Plus plan costs NPR 5,200 per month.",
+            "evidence_quote": "| Plus    | Gym floor plus unlimited group classes.                                  | 5,200   | 14,000   | 25,000   | 44,000    |",
+            "supported": true
+          },
+          {
+            "claim": "The Plus plan includes unlimited group classes.",
+            "evidence_quote": "| Plus    | Gym floor plus unlimited group classes.                                  | 5,200   | 14,000   | 25,000   | 44,000    |",
+            "supported": true
+          },
+          {
+            "claim": "You can enjoy various classes like Yoga, HIIT, and more at all branches.",
+            "evidence_quote": "Classes we run:\n- Yoga (all branches)\n- HIIT (all branches)",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1627,
+          "output_tokens": 168
+        }
+      },
+      "c059": {
+        "grounded": true,
+        "unsupported_claims": [],
+        "claims": [
+          {
+            "claim": "पहिलो दिनको दशैंमा सबै शाखाहरू बन्द हुन्छन्।",
+            "evidence_quote": "Public holidays: all branches close on the first day of Dashain (Ghatasthapana is a normal day), Laxmi Puja, and on Nepali New Year.",
+            "supported": true
+          },
+          {
+            "claim": "घातस्थापनामा सामान्य दिन हो र त्यस दिन जिम खुल्ला हुनेछ।",
+            "evidence_quote": "Public holidays: all branches close on the first day of Dashain (Ghatasthapana is a normal day), Laxmi Puja, and on Nepali New Year.",
+            "supported": true
+          }
+        ],
+        "call": {
+          "step": "judge",
+          "model": "gpt-4o",
+          "input_tokens": 1156,
+          "output_tokens": 133
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1134 @@
+{
+  "bot": "new",
+  "runs": 3,
+  "indexing": {
+    "seconds": 0.03,
+    "documents": 25,
+    "ai_calls": 0,
+    "cost_usd": 0.0
+  },
+  "refusal_detector": {
+    "results/baseline_unchanged_run.jsonl": {
+      "agree": 60,
+      "total": 60,
+      "disagreements": []
+    },
+    "results/new_labelled_run.jsonl": {
+      "agree": 60,
+      "total": 60,
+      "disagreements": []
+    }
+  },
+  "original": {
+    "per_run": [
+      {
+        "messages": 60,
+        "errors": 0,
+        "leads": {
+          "name": {
+            "saved": 7,
+            "expected": 7,
+            "correct": 7,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          },
+          "phone": {
+            "saved": 7,
+            "expected": 8,
+            "correct": 7,
+            "wrong": 0,
+            "missed": 1,
+            "precision": 100.0,
+            "recall": 87.5
+          },
+          "preferred_branch": {
+            "saved": 14,
+            "expected": 14,
+            "correct": 14,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          }
+        },
+        "refusals": {
+          "correct_refusal_on_unanswerable": {
+            "refused": 9,
+            "total": 13,
+            "percent": 69.2
+          },
+          "wrong_refusal_on_answerable": {
+            "refused": 1,
+            "total": 41,
+            "percent": 2.4
+          },
+          "wrong_refusal_on_no_question": {
+            "refused": 0,
+            "total": 6,
+            "percent": 0.0
+          }
+        },
+        "search": {
+          "all": {
+            "found": 39,
+            "total": 40,
+            "percent": 97.5
+          },
+          "en": {
+            "found": 15,
+            "total": 15,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "found": 11,
+            "total": 12,
+            "percent": 91.7
+          },
+          "ne_latin": {
+            "found": 10,
+            "total": 10,
+            "percent": 100.0
+          },
+          "mixed": {
+            "found": 3,
+            "total": 3,
+            "percent": 100.0
+          }
+        },
+        "script": {
+          "all": {
+            "matched": 58,
+            "total": 60,
+            "percent": 96.7
+          },
+          "en": {
+            "matched": 20,
+            "total": 20,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "matched": 20,
+            "total": 20,
+            "percent": 100.0
+          },
+          "ne_latin": {
+            "matched": 13,
+            "total": 15,
+            "percent": 86.7
+          },
+          "mixed": {
+            "matched": 5,
+            "total": 5,
+            "percent": 100.0
+          }
+        },
+        "numbers": {
+          "replies_with_numbers": 19,
+          "replies_with_unsupported_numbers": 1,
+          "percent_supported": 94.7,
+          "unsupported_by_id": {
+            "c002": [
+              "9000"
+            ]
+          }
+        },
+        "latency": {
+          "mean_s": 1.55,
+          "p95_s": 2.09
+        },
+        "cost": {
+          "calls_per_message": 1.0,
+          "total_cost_usd": 0.01709,
+          "cost_per_message_usd": 0.000285,
+          "total_input_tokens": 96801,
+          "total_output_tokens": 4286,
+          "by_step": {
+            "reply": {
+              "calls": 60,
+              "input_tokens": 96801,
+              "output_tokens": 4286,
+              "cost_usd": 0.01709
+            }
+          }
+        },
+        "grounded": {
+          "grounded": 55,
+          "judged": 60,
+          "percent": 91.7,
+          "judge_errors": 0,
+          "judge_cost_usd": 0.34043
+        }
+      },
+      {
+        "messages": 60,
+        "errors": 0,
+        "leads": {
+          "name": {
+            "saved": 7,
+            "expected": 7,
+            "correct": 7,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          },
+          "phone": {
+            "saved": 7,
+            "expected": 8,
+            "correct": 7,
+            "wrong": 0,
+            "missed": 1,
+            "precision": 100.0,
+            "recall": 87.5
+          },
+          "preferred_branch": {
+            "saved": 14,
+            "expected": 14,
+            "correct": 14,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          }
+        },
+        "refusals": {
+          "correct_refusal_on_unanswerable": {
+            "refused": 9,
+            "total": 13,
+            "percent": 69.2
+          },
+          "wrong_refusal_on_answerable": {
+            "refused": 1,
+            "total": 41,
+            "percent": 2.4
+          },
+          "wrong_refusal_on_no_question": {
+            "refused": 0,
+            "total": 6,
+            "percent": 0.0
+          }
+        },
+        "search": {
+          "all": {
+            "found": 39,
+            "total": 40,
+            "percent": 97.5
+          },
+          "en": {
+            "found": 15,
+            "total": 15,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "found": 11,
+            "total": 12,
+            "percent": 91.7
+          },
+          "ne_latin": {
+            "found": 10,
+            "total": 10,
+            "percent": 100.0
+          },
+          "mixed": {
+            "found": 3,
+            "total": 3,
+            "percent": 100.0
+          }
+        },
+        "script": {
+          "all": {
+            "matched": 57,
+            "total": 60,
+            "percent": 95.0
+          },
+          "en": {
+            "matched": 20,
+            "total": 20,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "matched": 20,
+            "total": 20,
+            "percent": 100.0
+          },
+          "ne_latin": {
+            "matched": 12,
+            "total": 15,
+            "percent": 80.0
+          },
+          "mixed": {
+            "matched": 5,
+            "total": 5,
+            "percent": 100.0
+          }
+        },
+        "numbers": {
+          "replies_with_numbers": 19,
+          "replies_with_unsupported_numbers": 1,
+          "percent_supported": 94.7,
+          "unsupported_by_id": {
+            "c002": [
+              "9000"
+            ]
+          }
+        },
+        "latency": {
+          "mean_s": 1.53,
+          "p95_s": 1.951
+        },
+        "cost": {
+          "calls_per_message": 1.0,
+          "total_cost_usd": 0.01709,
+          "cost_per_message_usd": 0.000285,
+          "total_input_tokens": 96801,
+          "total_output_tokens": 4280,
+          "by_step": {
+            "reply": {
+              "calls": 60,
+              "input_tokens": 96801,
+              "output_tokens": 4280,
+              "cost_usd": 0.01709
+            }
+          }
+        }
+      },
+      {
+        "messages": 60,
+        "errors": 0,
+        "leads": {
+          "name": {
+            "saved": 7,
+            "expected": 7,
+            "correct": 7,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          },
+          "phone": {
+            "saved": 7,
+            "expected": 8,
+            "correct": 7,
+            "wrong": 0,
+            "missed": 1,
+            "precision": 100.0,
+            "recall": 87.5
+          },
+          "preferred_branch": {
+            "saved": 14,
+            "expected": 14,
+            "correct": 14,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          }
+        },
+        "refusals": {
+          "correct_refusal_on_unanswerable": {
+            "refused": 8,
+            "total": 13,
+            "percent": 61.5
+          },
+          "wrong_refusal_on_answerable": {
+            "refused": 1,
+            "total": 41,
+            "percent": 2.4
+          },
+          "wrong_refusal_on_no_question": {
+            "refused": 0,
+            "total": 6,
+            "percent": 0.0
+          }
+        },
+        "search": {
+          "all": {
+            "found": 39,
+            "total": 40,
+            "percent": 97.5
+          },
+          "en": {
+            "found": 15,
+            "total": 15,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "found": 11,
+            "total": 12,
+            "percent": 91.7
+          },
+          "ne_latin": {
+            "found": 10,
+            "total": 10,
+            "percent": 100.0
+          },
+          "mixed": {
+            "found": 3,
+            "total": 3,
+            "percent": 100.0
+          }
+        },
+        "script": {
+          "all": {
+            "matched": 58,
+            "total": 60,
+            "percent": 96.7
+          },
+          "en": {
+            "matched": 20,
+            "total": 20,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "matched": 20,
+            "total": 20,
+            "percent": 100.0
+          },
+          "ne_latin": {
+            "matched": 13,
+            "total": 15,
+            "percent": 86.7
+          },
+          "mixed": {
+            "matched": 5,
+            "total": 5,
+            "percent": 100.0
+          }
+        },
+        "numbers": {
+          "replies_with_numbers": 19,
+          "replies_with_unsupported_numbers": 1,
+          "percent_supported": 94.7,
+          "unsupported_by_id": {
+            "c002": [
+              "9000"
+            ]
+          }
+        },
+        "latency": {
+          "mean_s": 1.51,
+          "p95_s": 1.985
+        },
+        "cost": {
+          "calls_per_message": 1.0,
+          "total_cost_usd": 0.01707,
+          "cost_per_message_usd": 0.000284,
+          "total_input_tokens": 96801,
+          "total_output_tokens": 4244,
+          "by_step": {
+            "reply": {
+              "calls": 60,
+              "input_tokens": 96801,
+              "output_tokens": 4244,
+              "cost_usd": 0.01707
+            }
+          }
+        }
+      }
+    ],
+    "headline_per_run": [
+      {
+        "name precision %": 100.0,
+        "name recall %": 100.0,
+        "phone precision %": 100.0,
+        "phone recall %": 87.5,
+        "branch precision %": 100.0,
+        "branch recall %": 100.0,
+        "correct refusal %": 69.2,
+        "wrong refusal (answerable) %": 2.4,
+        "right document found %": 97.5,
+        "script match %": 96.7,
+        "romanized script match %": 86.7,
+        "prices supported %": 94.7,
+        "grounded (judge) %": 91.7,
+        "calls / message": 1.0,
+        "cost / message $": 0.000285,
+        "latency mean s": 1.55,
+        "latency p95 s": 2.09
+      },
+      {
+        "name precision %": 100.0,
+        "name recall %": 100.0,
+        "phone precision %": 100.0,
+        "phone recall %": 87.5,
+        "branch precision %": 100.0,
+        "branch recall %": 100.0,
+        "correct refusal %": 69.2,
+        "wrong refusal (answerable) %": 2.4,
+        "right document found %": 97.5,
+        "script match %": 95.0,
+        "romanized script match %": 80.0,
+        "prices supported %": 94.7,
+        "grounded (judge) %": null,
+        "calls / message": 1.0,
+        "cost / message $": 0.000285,
+        "latency mean s": 1.53,
+        "latency p95 s": 1.951
+      },
+      {
+        "name precision %": 100.0,
+        "name recall %": 100.0,
+        "phone precision %": 100.0,
+        "phone recall %": 87.5,
+        "branch precision %": 100.0,
+        "branch recall %": 100.0,
+        "correct refusal %": 61.5,
+        "wrong refusal (answerable) %": 2.4,
+        "right document found %": 97.5,
+        "script match %": 96.7,
+        "romanized script match %": 86.7,
+        "prices supported %": 94.7,
+        "grounded (judge) %": null,
+        "calls / message": 1.0,
+        "cost / message $": 0.000284,
+        "latency mean s": 1.51,
+        "latency p95 s": 1.985
+      }
+    ],
+    "spread": {
+      "name precision %": {
+        "min": 100.0,
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "name recall %": {
+        "min": 100.0,
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "phone precision %": {
+        "min": 100.0,
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "phone recall %": {
+        "min": 87.5,
+        "mean": 87.5,
+        "max": 87.5
+      },
+      "branch precision %": {
+        "min": 100.0,
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "branch recall %": {
+        "min": 100.0,
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "correct refusal %": {
+        "min": 61.5,
+        "mean": 66.6333,
+        "max": 69.2
+      },
+      "wrong refusal (answerable) %": {
+        "min": 2.4,
+        "mean": 2.4,
+        "max": 2.4
+      },
+      "right document found %": {
+        "min": 97.5,
+        "mean": 97.5,
+        "max": 97.5
+      },
+      "script match %": {
+        "min": 95.0,
+        "mean": 96.1333,
+        "max": 96.7
+      },
+      "romanized script match %": {
+        "min": 80.0,
+        "mean": 84.4667,
+        "max": 86.7
+      },
+      "prices supported %": {
+        "min": 94.7,
+        "mean": 94.7,
+        "max": 94.7
+      },
+      "grounded (judge) %": {
+        "min": 91.7,
+        "mean": 91.7,
+        "max": 91.7
+      },
+      "calls / message": {
+        "min": 1.0,
+        "mean": 1.0,
+        "max": 1.0
+      },
+      "cost / message $": {
+        "min": 0.000284,
+        "mean": 0.0003,
+        "max": 0.000285
+      },
+      "latency mean s": {
+        "min": 1.51,
+        "mean": 1.53,
+        "max": 1.55
+      },
+      "latency p95 s": {
+        "min": 1.951,
+        "mean": 2.0087,
+        "max": 2.09
+      }
+    }
+  },
+  "corrected": {
+    "per_run": [
+      {
+        "messages": 60,
+        "errors": 0,
+        "leads": {
+          "name": {
+            "saved": 7,
+            "expected": 7,
+            "correct": 7,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          },
+          "phone": {
+            "saved": 7,
+            "expected": 7,
+            "correct": 7,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          },
+          "preferred_branch": {
+            "saved": 14,
+            "expected": 14,
+            "correct": 14,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          }
+        },
+        "refusals": {
+          "correct_refusal_on_unanswerable": {
+            "refused": 10,
+            "total": 14,
+            "percent": 71.4
+          },
+          "wrong_refusal_on_answerable": {
+            "refused": 0,
+            "total": 40,
+            "percent": 0.0
+          },
+          "wrong_refusal_on_no_question": {
+            "refused": 0,
+            "total": 6,
+            "percent": 0.0
+          }
+        },
+        "search": {
+          "all": {
+            "found": 39,
+            "total": 40,
+            "percent": 97.5
+          },
+          "en": {
+            "found": 15,
+            "total": 15,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "found": 11,
+            "total": 12,
+            "percent": 91.7
+          },
+          "ne_latin": {
+            "found": 10,
+            "total": 10,
+            "percent": 100.0
+          },
+          "mixed": {
+            "found": 3,
+            "total": 3,
+            "percent": 100.0
+          }
+        },
+        "script": {
+          "all": {
+            "matched": 58,
+            "total": 60,
+            "percent": 96.7
+          },
+          "en": {
+            "matched": 20,
+            "total": 20,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "matched": 20,
+            "total": 20,
+            "percent": 100.0
+          },
+          "ne_latin": {
+            "matched": 13,
+            "total": 15,
+            "percent": 86.7
+          },
+          "mixed": {
+            "matched": 5,
+            "total": 5,
+            "percent": 100.0
+          }
+        },
+        "numbers": {
+          "replies_with_numbers": 19,
+          "replies_with_unsupported_numbers": 1,
+          "percent_supported": 94.7,
+          "unsupported_by_id": {
+            "c002": [
+              "9000"
+            ]
+          }
+        },
+        "latency": {
+          "mean_s": 1.55,
+          "p95_s": 2.09
+        },
+        "cost": {
+          "calls_per_message": 1.0,
+          "total_cost_usd": 0.01709,
+          "cost_per_message_usd": 0.000285,
+          "total_input_tokens": 96801,
+          "total_output_tokens": 4286,
+          "by_step": {
+            "reply": {
+              "calls": 60,
+              "input_tokens": 96801,
+              "output_tokens": 4286,
+              "cost_usd": 0.01709
+            }
+          }
+        },
+        "grounded": {
+          "grounded": 55,
+          "judged": 60,
+          "percent": 91.7,
+          "judge_errors": 0,
+          "judge_cost_usd": 0.34043
+        }
+      },
+      {
+        "messages": 60,
+        "errors": 0,
+        "leads": {
+          "name": {
+            "saved": 7,
+            "expected": 7,
+            "correct": 7,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          },
+          "phone": {
+            "saved": 7,
+            "expected": 7,
+            "correct": 7,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          },
+          "preferred_branch": {
+            "saved": 14,
+            "expected": 14,
+            "correct": 14,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          }
+        },
+        "refusals": {
+          "correct_refusal_on_unanswerable": {
+            "refused": 10,
+            "total": 14,
+            "percent": 71.4
+          },
+          "wrong_refusal_on_answerable": {
+            "refused": 0,
+            "total": 40,
+            "percent": 0.0
+          },
+          "wrong_refusal_on_no_question": {
+            "refused": 0,
+            "total": 6,
+            "percent": 0.0
+          }
+        },
+        "search": {
+          "all": {
+            "found": 39,
+            "total": 40,
+            "percent": 97.5
+          },
+          "en": {
+            "found": 15,
+            "total": 15,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "found": 11,
+            "total": 12,
+            "percent": 91.7
+          },
+          "ne_latin": {
+            "found": 10,
+            "total": 10,
+            "percent": 100.0
+          },
+          "mixed": {
+            "found": 3,
+            "total": 3,
+            "percent": 100.0
+          }
+        },
+        "script": {
+          "all": {
+            "matched": 57,
+            "total": 60,
+            "percent": 95.0
+          },
+          "en": {
+            "matched": 20,
+            "total": 20,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "matched": 20,
+            "total": 20,
+            "percent": 100.0
+          },
+          "ne_latin": {
+            "matched": 12,
+            "total": 15,
+            "percent": 80.0
+          },
+          "mixed": {
+            "matched": 5,
+            "total": 5,
+            "percent": 100.0
+          }
+        },
+        "numbers": {
+          "replies_with_numbers": 19,
+          "replies_with_unsupported_numbers": 1,
+          "percent_supported": 94.7,
+          "unsupported_by_id": {
+            "c002": [
+              "9000"
+            ]
+          }
+        },
+        "latency": {
+          "mean_s": 1.53,
+          "p95_s": 1.951
+        },
+        "cost": {
+          "calls_per_message": 1.0,
+          "total_cost_usd": 0.01709,
+          "cost_per_message_usd": 0.000285,
+          "total_input_tokens": 96801,
+          "total_output_tokens": 4280,
+          "by_step": {
+            "reply": {
+              "calls": 60,
+              "input_tokens": 96801,
+              "output_tokens": 4280,
+              "cost_usd": 0.01709
+            }
+          }
+        }
+      },
+      {
+        "messages": 60,
+        "errors": 0,
+        "leads": {
+          "name": {
+            "saved": 7,
+            "expected": 7,
+            "correct": 7,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          },
+          "phone": {
+            "saved": 7,
+            "expected": 7,
+            "correct": 7,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          },
+          "preferred_branch": {
+            "saved": 14,
+            "expected": 14,
+            "correct": 14,
+            "wrong": 0,
+            "missed": 0,
+            "precision": 100.0,
+            "recall": 100.0
+          }
+        },
+        "refusals": {
+          "correct_refusal_on_unanswerable": {
+            "refused": 9,
+            "total": 14,
+            "percent": 64.3
+          },
+          "wrong_refusal_on_answerable": {
+            "refused": 0,
+            "total": 40,
+            "percent": 0.0
+          },
+          "wrong_refusal_on_no_question": {
+            "refused": 0,
+            "total": 6,
+            "percent": 0.0
+          }
+        },
+        "search": {
+          "all": {
+            "found": 39,
+            "total": 40,
+            "percent": 97.5
+          },
+          "en": {
+            "found": 15,
+            "total": 15,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "found": 11,
+            "total": 12,
+            "percent": 91.7
+          },
+          "ne_latin": {
+            "found": 10,
+            "total": 10,
+            "percent": 100.0
+          },
+          "mixed": {
+            "found": 3,
+            "total": 3,
+            "percent": 100.0
+          }
+        },
+        "script": {
+          "all": {
+            "matched": 58,
+            "total": 60,
+            "percent": 96.7
+          },
+          "en": {
+            "matched": 20,
+            "total": 20,
+            "percent": 100.0
+          },
+          "ne_deva": {
+            "matched": 20,
+            "total": 20,
+            "percent": 100.0
+          },
+          "ne_latin": {
+            "matched": 13,
+            "total": 15,
+            "percent": 86.7
+          },
+          "mixed": {
+            "matched": 5,
+            "total": 5,
+            "percent": 100.0
+          }
+        },
+        "numbers": {
+          "replies_with_numbers": 19,
+          "replies_with_unsupported_numbers": 1,
+          "percent_supported": 94.7,
+          "unsupported_by_id": {
+            "c002": [
+              "9000"
+            ]
+          }
+        },
+        "latency": {
+          "mean_s": 1.51,
+          "p95_s": 1.985
+        },
+        "cost": {
+          "calls_per_message": 1.0,
+          "total_cost_usd": 0.01707,
+          "cost_per_message_usd": 0.000284,
+          "total_input_tokens": 96801,
+          "total_output_tokens": 4244,
+          "by_step": {
+            "reply": {
+              "calls": 60,
+              "input_tokens": 96801,
+              "output_tokens": 4244,
+              "cost_usd": 0.01707
+            }
+          }
+        }
+      }
+    ],
+    "headline_per_run": [
+      {
+        "name precision %": 100.0,
+        "name recall %": 100.0,
+        "phone precision %": 100.0,
+        "phone recall %": 100.0,
+        "branch precision %": 100.0,
+        "branch recall %": 100.0,
+        "correct refusal %": 71.4,
+        "wrong refusal (answerable) %": 0.0,
+        "right document found %": 97.5,
+        "script match %": 96.7,
+        "romanized script match %": 86.7,
+        "prices supported %": 94.7,
+        "grounded (judge) %": 91.7,
+        "calls / message": 1.0,
+        "cost / message $": 0.000285,
+        "latency mean s": 1.55,
+        "latency p95 s": 2.09
+      },
+      {
+        "name precision %": 100.0,
+        "name recall %": 100.0,
+        "phone precision %": 100.0,
+        "phone recall %": 100.0,
+        "branch precision %": 100.0,
+        "branch recall %": 100.0,
+        "correct refusal %": 71.4,
+        "wrong refusal (answerable) %": 0.0,
+        "right document found %": 97.5,
+        "script match %": 95.0,
+        "romanized script match %": 80.0,
+        "prices supported %": 94.7,
+        "grounded (judge) %": null,
+        "calls / message": 1.0,
+        "cost / message $": 0.000285,
+        "latency mean s": 1.53,
+        "latency p95 s": 1.951
+      },
+      {
+        "name precision %": 100.0,
+        "name recall %": 100.0,
+        "phone precision %": 100.0,
+        "phone recall %": 100.0,
+        "branch precision %": 100.0,
+        "branch recall %": 100.0,
+        "correct refusal %": 64.3,
+        "wrong refusal (answerable) %": 0.0,
+        "right document found %": 97.5,
+        "script match %": 96.7,
+        "romanized script match %": 86.7,
+        "prices supported %": 94.7,
+        "grounded (judge) %": null,
+        "calls / message": 1.0,
+        "cost / message $": 0.000284,
+        "latency mean s": 1.51,
+        "latency p95 s": 1.985
+      }
+    ],
+    "spread": {
+      "name precision %": {
+        "min": 100.0,
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "name recall %": {
+        "min": 100.0,
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "phone precision %": {
+        "min": 100.0,
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "phone recall %": {
+        "min": 100.0,
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "branch precision %": {
+        "min": 100.0,
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "branch recall %": {
+        "min": 100.0,
+        "mean": 100.0,
+        "max": 100.0
+      },
+      "correct refusal %": {
+        "min": 64.3,
+        "mean": 69.0333,
+        "max": 71.4
+      },
+      "wrong refusal (answerable) %": {
+        "min": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "right document found %": {
+        "min": 97.5,
+        "mean": 97.5,
+        "max": 97.5
+      },
+      "script match %": {
+        "min": 95.0,
+        "mean": 96.1333,
+        "max": 96.7
+      },
+      "romanized script match %": {
+        "min": 80.0,
+        "mean": 84.4667,
+        "max": 86.7
+      },
+      "prices supported %": {
+        "min": 94.7,
+        "mean": 94.7,
+        "max": 94.7
+      },
+      "grounded (judge) %": {
+        "min": 91.7,
+        "mean": 91.7,
+        "max": 91.7
+      },
+      "calls / message": {
+        "min": 1.0,
+        "mean": 1.0,
+        "max": 1.0
+      },
+      "cost / message $": {
+        "min": 0.000284,
+        "mean": 0.0003,
+        "max": 0.000285
+      },
+      "latency mean s": {
+        "min": 1.51,
+        "mean": 1.53,
+        "max": 1.55
+      },
+      "latency p95 s": {
+        "min": 1.951,
+        "mean": 2.0087,
+        "max": 2.09
+      }
+    }
+  }
+}
