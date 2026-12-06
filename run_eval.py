@@ -616,7 +616,9 @@ def main():
             print(f"{labelled_file}: judge agrees on {result['agree']}/{result['total']}, disagrees on {result['disagreements']}")
         return
 
-    output_paths = [RESULTS / f"{args.bot}_run{run}_outputs.jsonl" for run in range(1, args.runs + 1)]
+    # A --limit run is a quick check; give it its own files so it never replaces the full results.
+    name = f"{args.bot}_limit{args.limit}" if args.limit else args.bot
+    output_paths = [RESULTS / f"{name}_run{run}_outputs.jsonl" for run in range(1, args.runs + 1)]
 
     if not args.rescore:
         records = load_labels()
@@ -642,7 +644,7 @@ def main():
         report[label_set] = {"per_run": per_run, "headline_per_run": headlines, "spread": spread(headlines)}
         print_table(f"{args.bot}, {label_set} labels", headlines)
 
-    path = RESULTS / f"{args.bot}_scores.json"
+    path = RESULTS / f"{name}_scores.json"
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nSaved {path}")
 

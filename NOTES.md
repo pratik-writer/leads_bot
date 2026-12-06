@@ -109,7 +109,7 @@ is replaced with a safe "contact support" reply. A total passes only if its part
 | Lead P/R, script, latency, cost | Plain code; tokens from API metadata, prices from OpenAI's page | Checked by hand |
 | Refusal | Phrase list in 3 scripts | 60/60 on baseline replies (written from them); **55/60 on unseen new-bot replies**, then 3 phrases generalised (now 60/60) |
 | Prices in evidence | Strict number check | Flags 4 real invented prices in the baseline |
-| Groundedness | gpt-4o lists each claim with a supporting quote; code decides | Agrees with my hand labels **25/30 (baseline), 27/30 (new)**; gpt-4o-mini only 20/30 |
+| Groundedness | gpt-4o lists each claim with a supporting quote; code decides | Agrees with my hand labels **23–25/30 (baseline), 27/30 (new)** over 2 checks (not fully deterministic even at temperature 0); gpt-4o-mini only 20/30 |
 
 - The judge counted "I don't have that information" as an unsupported claim, which punished correct
   refusals. Those sentences are now skipped, using the same refusal detector, for both bots.
