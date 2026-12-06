@@ -57,7 +57,7 @@ def load_labels(corrected=False):
     return records
 
 
-# ---------------------------------------------------------------- baseline bot
+# Baseline bot
 
 # The baseline does not say which step made an AI call, so we tell the steps
 # apart by the first words of each prompt template in baseline.py.
@@ -117,7 +117,7 @@ def make_baseline_bot():
     return answer, provider.model
 
 
-# ---------------------------------------------------------------- running
+# Running
 
 def run_bot(answer, records):
     """Answer every message, timing it and keeping its AI calls. Errors are recorded, not hidden."""
@@ -140,7 +140,7 @@ def run_bot(answer, records):
     return outputs
 
 
-# ---------------------------------------------------------------- scoring: lead fields
+# Scoring: lead fields
 
 LEAD_FIELDS = ["name", "phone", "preferred_branch"]
 
@@ -181,7 +181,29 @@ def score_leads(outputs, labels):
     return scores
 
 
-# ---------------------------------------------------------------- scoring: script, speed, cost
+# Scoring: search
+
+def evidence_doc_ids(output):
+    """Document names from the evidence tags, e.g. '[04-membership-pricing.md#0]' -> '04-membership-pricing.md'."""
+    return {re.match(r"\[([^\]#]+)", piece).group(1) for piece in output["evidence"]}
+
+
+def score_search(outputs, labels):
+    """Was at least one of the labelled documents among the ones the bot was shown?"""
+    labels_by_id = {record["id"]: record for record in labels}
+    groups = {}
+    for output in outputs:
+        label = labels_by_id[output["id"]]
+        if not label["kb_doc_ids"]:
+            continue
+        found = bool(evidence_doc_ids(output) & set(label["kb_doc_ids"]))
+        for group in ("all", label["lang_mode"]):
+            groups.setdefault(group, []).append(found)
+    return {group: {"found": sum(results), "total": len(results), "percent": percent(sum(results), len(results))}
+            for group, results in groups.items()}
+
+
+# Scoring: script, speed, cost
 
 DEVANAGARI_LETTER = re.compile(r"[\u0900-\u097F]")
 LATIN_LETTER = re.compile(r"[A-Za-z]")
@@ -247,7 +269,7 @@ def score_cost(outputs):
     }
 
 
-# ---------------------------------------------------------------- scoring: refusals
+# Scoring: refusals
 
 # Phrases that mean "I don't have this information" or "I can't do this".
 # Deliberately NOT included: "sorry" and "उपलब्ध छैन" (not available), because
@@ -297,7 +319,7 @@ def check_refusal_detector():
     return {"agree": len(outputs) - len(disagreements), "total": len(outputs), "disagreements": disagreements}
 
 
-# ---------------------------------------------------------------- scoring: numbers in replies
+# Scoring: numbers in replies
 
 DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
@@ -340,7 +362,7 @@ def score_numbers(outputs, labels):
     }
 
 
-# ---------------------------------------------------------------- scoring: AI judge for groundedness
+# Scoring: AI judge for groundedness
 
 # gpt-4o agreed with 24 of 30 hand labels, gpt-4o-mini with 20 (see grounded_hand_labels.json).
 JUDGE_MODEL = "gpt-4o"
@@ -462,7 +484,7 @@ def check_judge(model=JUDGE_MODEL):
             "disagreements": disagreements, "outputs": outputs}
 
 
-# ---------------------------------------------------------------- saving
+# Saving
 
 def save_jsonl(path, rows):
     path.parent.mkdir(exist_ok=True)
@@ -475,7 +497,7 @@ def load_jsonl(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
-# ---------------------------------------------------------------- putting it together
+# Putting it together
 
 def score_run(outputs, labels):
     """Every score for one run, against one set of labels."""
@@ -484,6 +506,7 @@ def score_run(outputs, labels):
         "errors": sum(1 for o in outputs if o["error"]),
         "leads": score_leads(outputs, labels),
         "refusals": score_refusals(outputs, labels),
+        "search": score_search(outputs, labels),
         "script": score_script(outputs, labels),
         "numbers": score_numbers(outputs, labels),
         "latency": score_latency(outputs),
@@ -504,6 +527,7 @@ def headline(scores):
         "branch recall %": leads["preferred_branch"]["recall"],
         "correct refusal %": refusals["correct_refusal_on_unanswerable"]["percent"],
         "wrong refusal (answerable) %": refusals["wrong_refusal_on_answerable"]["percent"],
+        "right document found %": scores["search"]["all"]["percent"],
         "script match %": scores["script"]["all"]["percent"],
         "romanized script match %": scores["script"].get("ne_latin", {}).get("percent"),
         "prices supported %": scores["numbers"]["percent_supported"],
