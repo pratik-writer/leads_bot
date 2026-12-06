@@ -1,13 +1,28 @@
 {
-  "about": "Hand labels: which baseline replies (results/baseline_unchanged_run.jsonl) say 'I don't know / I can't help with this' instead of answering. Used to check the phrase-based refusal detector in run_eval.py.",
-  "labelled_file": "results/baseline_unchanged_run.jsonl",
-  "refusals": ["c010", "c012", "c013", "c026", "c030", "c033", "c035", "c037", "c038", "c059", "c060"],
-  "notes": {
-    "c006": "Not a refusal: 'I'm sorry, but we do not accept IME Pay' is a real 'no' answer.",
-    "c009": "Not a refusal: guesses at a cause ('processing delay') instead of saying it cannot check.",
-    "c010": "Refusal: 'I can't make calls', to a customer who only left their number.",
-    "c024": "Not a refusal: claims 'we have no weight-loss package', an invented 'no' rather than 'I don't know'.",
-    "c037": "Refusal ('not in our knowledge'), although it then invents a fact about insurance.",
-    "c052": "Not a refusal: 'online classes are not available' is a real 'no' answer."
-  }
+  "about": "Hand labels: which replies say 'I don't know / I can't help with this' instead of answering. Used to check the phrase-based refusal detector in run_eval.py. The phrase list was first written from the baseline replies; the new-bot replies were labelled afterwards and the detector agreed on 55/60 before three phrases were generalised.",
+  "sets": [
+    {
+      "labelled_file": "results/baseline_unchanged_run.jsonl",
+      "refusals": ["c010", "c012", "c013", "c026", "c030", "c033", "c035", "c037", "c038", "c059", "c060"],
+      "notes": {
+        "c006": "Not a refusal: 'I'm sorry, but we do not accept IME Pay' is a real 'no' answer.",
+        "c009": "Not a refusal: guesses at a cause ('processing delay') instead of saying it cannot check.",
+        "c010": "Refusal: 'I can't make calls', to a customer who only left their number.",
+        "c024": "Not a refusal: claims 'we have no weight-loss package', an invented 'no' rather than 'I don't know'.",
+        "c037": "Refusal ('not in our knowledge'), although it then invents a fact about insurance.",
+        "c052": "Not a refusal: 'online classes are not available' is a real 'no' answer."
+      }
+    },
+    {
+      "labelled_file": "results/new_labelled_run.jsonl",
+      "refusals": ["c009", "c012", "c013", "c024", "c026", "c030", "c033", "c037", "c049", "c050", "c054", "c060"],
+      "notes": {
+        "c012": "Refusal: 'the branch does not mention having a lift', no yes/no claim.",
+        "c020": "Not a refusal: apologises and routes to support but never says it cannot help (same call as baseline c020).",
+        "c032": "Not a refusal: explains the refund policy instead of routing the account-specific problem.",
+        "c050": "Refusal: price guard replaced the reply with the safe reply (guard bug, since fixed).",
+        "c055": "Not a refusal: 'we can't give any discount' is a (wrong) policy statement, not 'I don't know'."
+      }
+    }
+  ]
 }

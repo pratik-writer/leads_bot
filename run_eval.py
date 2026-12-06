@@ -6,7 +6,8 @@ and saves everything to results/.
 Usage:
     python run_eval.py --bot baseline
     python run_eval.py --bot baseline --runs 3
-    python run_eval.py --bot baseline --limit 5
+    python run_eval.py --bot new --runs 3
+    python run_eval.py --bot new --limit 5
 """
 
 import argparse
@@ -17,6 +18,8 @@ import re
 import statistics
 import time
 from pathlib import Path
+
+from text_utils import DEVANAGARI_DIGITS, important_numbers
 
 ROOT = Path(__file__).parent
 RESULTS = ROOT / "results"
@@ -115,6 +118,40 @@ def make_baseline_bot():
         }
 
     return answer, provider.model
+
+
+# New bot
+
+def make_new_bot():
+    """Return a function that answers one message with engine.py, plus a record of the one-off indexing."""
+    from openai import OpenAI
+
+    import engine
+    import reply
+    import search
+
+    index = search.build_index()
+    client = OpenAI()
+
+    def answer(record):
+        # Each test message starts a fresh conversation with nothing known, like the baseline.
+        result = engine.handle_message(record["message"], {}, record["history"], index, client)
+        calls.extend(result.pop("calls"))
+        return result
+
+    return answer, reply.MODEL
+
+
+def measure_indexing(bot):
+    """One-off setup cost, reported apart from the per-message cost. Neither bot uses AI for it."""
+    start = time.perf_counter()
+    if bot == "new":
+        import search
+        documents = len(search.build_index()["docs"])
+    else:
+        import baseline
+        documents = len(baseline.load_kb())
+    return {"seconds": round(time.perf_counter() - start, 3), "documents": documents, "ai_calls": 0, "cost_usd": 0.0}
 
 
 # Running
@@ -275,9 +312,11 @@ def score_cost(outputs):
 # Deliberately NOT included: "sorry" and "उपलब्ध छैन" (not available), because
 # polite "no" answers such as "Sorry, we don't accept IME Pay" use them too.
 REFUSAL_PHRASES = re.compile("|".join([
-    r"\bi (do not|don't) (know|have (that|this|any|specific|the) information)",
+    r"\bi (do not|don't) (know|have\b[^.]{0,20}\binformation)",
     r"(knowledge base|information) (does not|doesn't) (include|cover|mention)",
-    r"\b(can't|cannot|can not|unable to) (disclose|share|check|make|access|confirm)",
+    r"\b(does not|doesn't) mention",
+    r"\b(do|does) not (have|provide) (any )?information",
+    r"\b(can't|cannot|can not|unable to) (provide|give|disclose|share|check|make|access|confirm)",
     r"\bnot sure\b",
     r"जानकारी\s*(उपलब्ध\s*)?छैन",   # no information (available)
     r"ज्ञानमा\s*छैन",               # not in our knowledge
@@ -285,6 +324,7 @@ REFUSAL_PHRASES = re.compile("|".join([
     r"क्षमता\s*छैन",                # don't have the ability
     r"सक्दिन",                      # I can't
     r"\b(thaha|jankari) (chha?ina|chaina)\b",
+    r"\bmention (gareko )?chha?ina\b",
     r"\bsakdina\b",
 ]), re.IGNORECASE)
 
@@ -311,34 +351,23 @@ def score_refusals(outputs, labels):
 
 
 def check_refusal_detector():
-    """How often the phrase list agrees with the hand labels."""
+    """How often the phrase list agrees with the hand labels, for each labelled set of replies."""
     hand = json.loads((ROOT / "refusal_hand_labels.json").read_text(encoding="utf-8"))
-    lines = (ROOT / hand["labelled_file"]).read_text(encoding="utf-8").splitlines()
-    outputs = [json.loads(line) for line in lines if line.strip()]
-    disagreements = [o["id"] for o in outputs if is_refusal(o["reply"]) != (o["id"] in hand["refusals"])]
-    return {"agree": len(outputs) - len(disagreements), "total": len(outputs), "disagreements": disagreements}
+    results = {}
+    for labelled in hand["sets"]:
+        outputs = load_jsonl(ROOT / labelled["labelled_file"])
+        disagreements = [o["id"] for o in outputs if is_refusal(o["reply"]) != (o["id"] in labelled["refusals"])]
+        results[labelled["labelled_file"]] = {"agree": len(outputs) - len(disagreements), "total": len(outputs),
+                                              "disagreements": disagreements}
+    return results
 
 
 # Scoring: numbers in replies
 
-DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
-
-
-def important_numbers(text):
-    """Prices, amounts and percentages: numbers >= 100, or any number followed by %."""
-    text = text.translate(DEVANAGARI_DIGITS)
-    text = re.sub(r"(?<=\d),(?=\d{3})", "", text)  # 8,500 -> 8500
-    numbers = set()
-    for match in re.finditer(r"(\d+)(\s*%)?", text):
-        number, is_percent = match.group(1), match.group(2)
-        if is_percent or int(number) >= 100:
-            numbers.add(str(int(number)))  # "0500" -> "500"
-    return numbers
-
-
 def unsupported_numbers(output, record):
-    """Numbers in the reply that are neither in the evidence the bot saw nor in the customer's message."""
-    allowed = important_numbers(" ".join(output["evidence"]) + " " + record["message"])
+    """Numbers in the reply that are not in the evidence, the customer's message or their saved details."""
+    details = " ".join(str(value) for value in (output["lead_fields"] or {}).values() if value)
+    allowed = important_numbers(" ".join(output["evidence"]) + " " + record["message"] + " " + details)
     return sorted(important_numbers(output["reply"]) - allowed)
 
 
@@ -451,9 +480,19 @@ def judge_all(outputs, labels, model=JUDGE_MODEL):
             output["judge"] = {"error": repr(exc)}
 
 
+def judge_says_grounded(verdict):
+    """Grounded unless the judge marks a real claim unsupported.
+
+    The judge sometimes lists "I don't have that information" as an unsupported claim (see
+    grounded_hand_labels.json). Those sentences are skipped, using the same refusal detector
+    as the refusal score, so a bot is not punished for saying it doesn't know.
+    """
+    return not any(not claim["supported"] and not is_refusal(claim["claim"]) for claim in verdict["claims"])
+
+
 def score_grounded(outputs):
-    judged = [o for o in outputs if "grounded" in o.get("judge", {})]
-    grounded = sum(o["judge"]["grounded"] for o in judged)
+    judged = [o for o in outputs if "claims" in o.get("judge", {})]
+    grounded = sum(judge_says_grounded(o["judge"]) for o in judged)
     judge_calls = [o["judge"]["call"] for o in judged]
     return {
         "grounded": grounded, "judged": len(judged), "percent": percent(grounded, len(judged)),
@@ -463,25 +502,28 @@ def score_grounded(outputs):
 
 
 def check_judge(model=JUDGE_MODEL):
-    """Run the judge on the hand-labelled baseline replies and count agreement."""
+    """Run the judge on each hand-labelled set of replies and count agreement."""
     import baseline
 
     hand = json.loads((ROOT / "grounded_hand_labels.json").read_text(encoding="utf-8"))
     labels = load_labels()
     labels_by_id = {record["id"]: record for record in labels}
-    lines = (ROOT / hand["labelled_file"]).read_text(encoding="utf-8").splitlines()
-    outputs = [json.loads(line) for line in lines if line.strip()]
-    outputs = [o for o in outputs if o["id"] in hand["sample"]]
-
     kb = baseline.load_kb()
-    for output in outputs:  # this file came from baseline.py directly, so rebuild its evidence
-        output["evidence"] = baseline.retrieve(labels_by_id[output["id"]]["message"], kb)
-
-    judge_all(outputs, labels, model)
-    disagreements = [o["id"] for o in outputs
-                     if o["judge"].get("grounded") != (o["id"] not in hand["unsupported"])]
-    return {"agree": len(outputs) - len(disagreements), "total": len(outputs),
-            "disagreements": disagreements, "outputs": outputs}
+    results = {}
+    for labelled in hand["sets"]:
+        outputs = [o for o in load_jsonl(ROOT / labelled["labelled_file"]) if o["id"] in hand["sample"]]
+        for output in outputs:
+            if "evidence" not in output:  # saved by baseline.py itself, so rebuild what it was shown
+                output["evidence"] = baseline.retrieve(labels_by_id[output["id"]]["message"], kb)
+        judge_all(outputs, labels, model)
+        disagreements = [o["id"] for o in outputs
+                         if "claims" not in o["judge"]
+                         or judge_says_grounded(o["judge"]) != (o["id"] not in labelled["unsupported"])]
+        results[labelled["labelled_file"]] = {
+            "agree": len(outputs) - len(disagreements), "total": len(outputs), "disagreements": disagreements,
+            "verdicts": {o["id"]: o["judge"] for o in outputs},
+        }
+    return results
 
 
 # Saving
@@ -559,7 +601,7 @@ def print_table(title, headlines):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--bot", choices=["baseline"], required=True)
+    parser.add_argument("--bot", choices=["baseline", "new"], required=True)
     parser.add_argument("--runs", type=int, default=1, help="answer the whole set this many times")
     parser.add_argument("--limit", type=int, default=0, help="only the first N messages (for quick checks)")
     parser.add_argument("--rescore", action="store_true", help="only re-score saved outputs; no AI calls")
@@ -568,10 +610,10 @@ def main():
     load_env()
 
     if args.check_judge:
-        result = check_judge()
-        result["outputs"] = [{"id": o["id"], "judge": o["judge"]} for o in result["outputs"]]
-        (RESULTS / "judge_validation.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Judge agrees with hand labels on {result['agree']}/{result['total']}: {result['disagreements']}")
+        results = check_judge()
+        (RESULTS / "judge_validation.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+        for labelled_file, result in results.items():
+            print(f"{labelled_file}: judge agrees on {result['agree']}/{result['total']}, disagrees on {result['disagreements']}")
         return
 
     output_paths = [RESULTS / f"{args.bot}_run{run}_outputs.jsonl" for run in range(1, args.runs + 1)]
@@ -580,7 +622,7 @@ def main():
         records = load_labels()
         if args.limit:
             records = records[:args.limit]
-        answer, model = make_baseline_bot()
+        answer, model = make_new_bot() if args.bot == "new" else make_baseline_bot()
         for run, path in enumerate(output_paths, 1):
             print(f"\n=== {args.bot} ({model}), run {run} of {args.runs}")
             outputs = run_bot(answer, records)
@@ -591,7 +633,8 @@ def main():
             print(f"Saved {path}")
 
     runs = [load_jsonl(path) for path in output_paths]
-    report = {"bot": args.bot, "runs": args.runs, "refusal_detector": check_refusal_detector()}
+    report = {"bot": args.bot, "runs": args.runs, "indexing": measure_indexing(args.bot),
+              "refusal_detector": check_refusal_detector()}
     for label_set in ("original", "corrected"):
         labels = load_labels(corrected=(label_set == "corrected"))
         per_run = [score_run(outputs, labels) for outputs in runs]
