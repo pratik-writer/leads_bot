@@ -43,8 +43,8 @@ message ─► lead capture ─► reply language ─► search (BM25, top 4 doc
 ```
 
 - **One gpt-4o-mini call**, temperature 0, strict JSON output (reply, status, documents used, name).
-- **Compact input:** the message, 4 documents, the lead fields already known and the last 2 turns.
-  Never the whole conversation.
+- **Compact input:** the message, 4 documents, the lead fields already known and the previous exchange
+  (one customer message + one bot reply). Never the whole conversation.
 
 ---
 
@@ -132,7 +132,8 @@ is replaced with a safe "contact support" reply. A total passes only if its part
 - **Cost is only 8% lower.** 4 whole documents mean more input tokens (1,613 vs 1,298 per message);
   the saving comes from output tokens (71 vs 187) and dropping 3 calls.
 - **Lead and search limits:**
-  - only the current message is searched, so a follow-up like "and at Thamel?" can miss
+  - search uses only the current message (the AI sees the previous exchange, but search doesn't), so a
+    follow-up like "and at Thamel?" may fetch the wrong documents
   - lead values are never overwritten, so corrections are ignored
   - a friend's number written *before* the word "friend" is captured
 - **Seen only in multi-turn chat** (`chat.py`; the test set has 1 item with history): the saved branch stays
