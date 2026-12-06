@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 PROFILE = json.loads((ROOT / "business_profile.json").read_text(encoding="utf-8"))
 
-#  cleaning
+# Cleaning
 
 DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 DEVANAGARI_LETTER = re.compile(r"[\u0900-\u097F]")
@@ -40,7 +40,7 @@ def reply_script_instruction(script):
             "wrote Nepali in English letters. Never use Devanagari.")
 
 
-# lead capture: phone
+# Lead capture: phone
 
 DIGIT_WORDS = {
     # romanized Nepali
@@ -110,7 +110,7 @@ def extract_phone(message):
     return phones.pop() if len(phones) == 1 else None
 
 
-# ---------------------------------------------------------------- 2. lead capture: branch
+# Lead capture: branch
 
 # Official names, spellings seen in the test messages, and misspellings the
 # baseline's own replies produced (बलुवाटर, थामेल, झम्सिकेल).
@@ -127,3 +127,37 @@ def extract_branch(message):
     found = {branch for branch, spellings in BRANCH_SPELLINGS.items()
              if any(spelling in text for spelling in spellings)}
     return found.pop() if len(found) == 1 else None
+
+
+# Lead capture: name
+
+NAME_PATTERNS = [
+    # "My name is Sabina Rai", "I'm Prakash": up to 3 capitalised words
+    re.compile(r"\b(?i:my name is|i am|i'm)\s+((?:[A-Z][a-z]+ ?){1,3})"),
+    # "mero naam Bikash Karki ho"
+    re.compile(r"\bnaam\s+([a-zA-Z]+(?: [a-zA-Z]+){0,2}?)\s*(?:\bho\b|[.,]|$)", re.IGNORECASE),
+    # "मेरो नाम सुमन थापा हो" / "मेरो नाम अनिता गुरुङ।"
+    re.compile(r"नाम\s+([\u0900-\u097F]+(?: [\u0900-\u097F]+){0,2}?)\s*(?:हो|।|,|$)"),
+]
+
+# Capitalised words people write after "I'm" that are not names.
+NOT_NAMES = {"Looking", "Interested", "Here", "Sorry", "Fine", "Good", "Not", "Just", "From", "New", "Sure"}
+
+
+def extract_name(message):
+    text = clean_text(message)
+    for pattern in NAME_PATTERNS:
+        match = pattern.search(text)
+        if match and match.group(1).split()[0] not in NOT_NAMES:
+            return match.group(1).strip()
+    return None
+
+
+def update_lead(lead, message):
+    """Add what this message tells us. A value we already have is never replaced."""
+    found = {
+        "name": extract_name(message),
+        "phone": extract_phone(message),
+        "preferred_branch": extract_branch(message),
+    }
+    return {field: lead.get(field) or found[field] for field in found}
