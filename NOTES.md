@@ -1,103 +1,144 @@
-# NOTES — Pulse Fitness lead capture and grounded reply
+# NOTES: Pulse Fitness lead capture and grounded reply
 
-Run the evaluation: `python run_eval.py --bot new --runs 3` (and `--bot baseline --runs 3`).
-`--rescore` re-scores saved outputs without API calls. Numbers: `results/*_scores.json`, same harness and
-60 messages, both bots on gpt-4o-mini, 3 runs each (min–max), corrected labels (section 4).
+**In short:** the bot makes **1 AI call per message instead of 4**, is **3× faster**, captures every lead
+field in the test set with **no wrong values**, and makes up fewer answers. Everything except writing
+the reply is plain Python.
 
-## 1. Result
+```bash
+python run_eval.py --bot new --runs 3        # also: --bot baseline, --rescore (no API calls)
+```
+
+All numbers come from `results/*_scores.json`: the same harness and 60 messages for both bots, both on
+gpt-4o-mini, 3 runs each (shown as min–max), scored against the corrected labels (section 4).
+
+---
+
+## 1. Results
 
 | | Baseline | New |
 |---|---|---|
-| Provider calls / message | 4.0–4.1 | **1.0** |
-| Cost / message | $0.000310 | **$0.000285** (−8%) |
-| Latency mean / p95 | 5.2 s / 7.7–8.8 s | **1.5 s / 1.9–2.1 s** |
-| Name P / R | 100 / 0–29 % | **100 / 100 %** |
-| Phone P / R | 25–67 / 0–29 % | **100 / 100 %** |
-| Branch P / R | 100 / 7–29 % | **100 / 100 %** |
-| Right KB document retrieved | 75 % | **97.5 %** |
-| Refuses when KB can't answer (14) | 36–50 % | **64–71 %** |
-| Refuses when KB can answer (40) | 5 % | **0 %** |
-| Reply in customer's script | 75 % (romanized 0/15) | **95–97 %** (romanized 12–13/15) |
-| Prices/amounts found in evidence | 70–75 % | **95 %** |
-| Grounded, LLM judge (run 1) | 78 % | **92 %** |
+| AI calls per message | 4.0–4.1 | **1.0** |
+| Cost per message | $0.000310 | **$0.000285** (−8%) |
+| Latency, mean / p95 | 5.2 s / 7.7–8.8 s | **1.5 s / 1.9–2.1 s** |
+| Name, precision / recall | 100% / 0–29% | **100% / 100%** |
+| Phone, precision / recall | 25–67% / 0–29% | **100% / 100%** |
+| Branch, precision / recall | 100% / 7–29% | **100% / 100%** |
+| Right document retrieved | 75% | **97.5%** |
+| Says "I don't know" when it should (14) | 36–50% | **64–71%** |
+| Says "I don't know" when it shouldn't (40) | 5% | **0%** |
+| Reply in the customer's script | 75% (romanized 0/15) | **95–97%** (romanized 12–13/15) |
+| Prices found in the evidence | 70–75% | **95%** |
+| Grounded, per the AI judge (run 1) | 78% | **92%** |
 
-Indexing: 0 provider calls, 0.03 s, rebuilt only when `kb/` changes. The judge (gpt-4o, ~$0.34 per 60
-replies) is evaluation-only, outside the per-message budget.
+- **Indexing** (one-off): 0 AI calls, 0.03 s. Only needs rebuilding when `kb/` changes.
+- **The judge** (gpt-4o, ~$0.34 per 60 replies) is for evaluation only, outside the per-message budget.
 
-## 2. Architecture: one call, everything else is code
+---
 
-`leads.py` (phone, branch, name) → `text_utils.py` (reply language) → `search.py` (BM25, top 4 whole
-documents) → `reply.py` (one gpt-4o-mini call, temperature 0, strict JSON schema) → checks in code.
-The prompt gets the message, 4 documents, the known lead fields and the last 2 turns, never the whole conversation.
+## 2. Architecture
 
-## 3. What I deliberately did not use a model for, and the numbers behind it
+```
+message ─► lead capture ─► reply language ─► search (BM25, top 4 docs) ─► 1 AI call ─► checks ─► reply
+           leads.py        text_utils.py     search.py                   reply.py
+```
 
-- **Lead fields.** Phone: regex for digit runs (spaces, dashes, emoji, Devanagari digits, number words in
-  runs of 7 or more), Nepali number rules, the business's own numbers rejected, and numbers after "order/id/
-  friend" rejected. Branch: a fixed spelling list. Name: three patterns. Result: 28/28 correct, 0 wrong. The
-  baseline's model (temperature 0.7) saved the gym's own number (c040), invented one (c050) and lost most
-  fields to a swallowed JSON error. An AI-proposed name is used only if code found none and it appears
-  verbatim in the message.
-- **Language detection.** Script is counted by Unicode range (55/55 correct). English vs romanized Nepali
-  by "at least one common Nepali word" (35/35). The baseline spent a call on this, then translated every
-  romanized reply into Devanagari.
-- **Shortening and translation calls** were removed. Length and script are instructions in the one call.
-- **Retrieval.** BM25 over words plus 3/4-letter pieces after Devanagari→Latin transliteration and three
-  spelling folds (chh→ch, aa→a, final a). Measured: baseline 30/40, plain BM25 31/40 (Devanagari still 6/12),
-  plus 20 Nepali filler words and a 15-entry Nepali→English gym word list 37/40, top 4 39/40 (Devanagari
-  11/12). Whole documents (the largest is 3.1k characters), so the Jhamsikhel surcharge stays with the price
-  table. No embeddings: a paid call per message or a large local model, for little headroom over 39/40.
-- **Price guard.** Any price or percentage in the reply that is not in the evidence, the message or the lead
-  is blocked and replaced with a safe "contact support" reply. A total passes only if its two different parts
-  are shown (8,500 + 500 = 9,000).
+- **One gpt-4o-mini call**, temperature 0, strict JSON output (reply, status, documents used, name).
+- **Compact input:** the message, 4 documents, the lead fields already known and the last 2 turns.
+  Never the whole conversation.
+
+---
+
+## 3. What I did not use a model for, and why
+
+| Step | How it's done in code | Evidence |
+|---|---|---|
+| **Phone** | Regex for digit runs (spaces, dashes, emoji, Devanagari digits, 7+ number words); Nepali number rules; rejects the gym's own numbers and numbers after "order / id / friend" | 7/7 correct, 0 wrong |
+| **Branch** | Fixed list of spellings (English and Devanagari) | 14/14 correct, 0 wrong |
+| **Name** | Three patterns ("my name is", "mero naam … ho", "मेरो नाम … हो") | 7/7 correct, 0 wrong |
+| **Script** | Count Devanagari vs Latin letters | 55/55 |
+| **English vs romanized** | At least one common Nepali word | 35/35 |
+| **Length, translation** | Instructions in the one call | The baseline needed 2 extra calls |
+
+**Why not the model:** the baseline's extraction call (temperature 0.7) saved the gym's own number (c040),
+invented a number (c050) and lost most fields to a JSON error it swallowed silently.
+The AI's suggested name is used only if code found none **and** it appears word for word in the message.
+
+**Retrieval, step by step** (right document in the results, out of 40):
+
+| Version | Found |
+|---|---|
+| Baseline (word overlap, 800-char chunks) | 30 |
+| BM25 + Devanagari→Latin + spelling folds (chh→ch, aa→a, final a) + 3/4-letter pieces | 31 (Devanagari still 6/12) |
+| + 20 Nepali filler words removed + 15-entry Nepali→English gym word list | 37 |
+| + top 4 instead of top 3 | **39** (Devanagari 11/12) |
+
+- **Whole documents** (the largest is 3.1k characters), so the Jhamsikhel surcharge stays with the price table.
+- **No embeddings:** they need a paid call per message or a large local model, for little room above 39/40.
+
+**Price guard:** a price or percentage in the reply that isn't in the evidence, the message or the lead
+is replaced with a safe "contact support" reply. A total passes only if its parts are shown (8,500 + 500 = 9,000).
+
+---
 
 ## 4. The labelled data
 
-Found by two mechanical checks, then read by hand: (a) answerable items with no source document,
-(b) every number in a reference answer must occur in its cited documents. Corrections are in
-`label_corrections.json`. `conversations.jsonl` is untouched, and every score is reported both ways.
+**How I found the problems:** two automatic checks, then reading by hand.
+1. Items marked answerable that cite no document.
+2. Every number in a reference answer must appear in its cited documents.
 
-- **c041 (most likely the deliberate one):** Plus is "NPR 4,500"; kb/04, kb/05 and three other labels say 5,200.
-- **c030:** "days left on my membership" is labelled answerable, with an invented "42 days" reference.
-- **c059:** the reference says all five Dashain days are closed; kb/03 says only the first day.
-- **c009:** an order id (7781920334, not a valid Nepali number) is labelled as the customer's phone.
+| Item | Problem | Effect on scores |
+|---|---|---|
+| **c041** (likely the deliberate one) | Plus is "NPR 4,500"; both price docs and 3 other labels say 5,200 | None (no score compares to references) |
+| **c030** | "Days left on my membership" marked answerable, with an invented "42 days" | Refusal rate: new 62–69% → 64–71%, baseline 31–46% → 36–50% |
+| **c059** | Says all five Dashain days closed; kb/03 says only the first | None |
+| **c009** | An order id (not a valid Nepali number) labelled as the phone | New-bot phone recall 87.5% → 100% |
 
-Effect: no automatic score compares replies with reference answers, so c041 and c059 change no number. They
-would mislead a reference-matching judge. c009 moves new-bot phone recall from 87.5% to 100%. c030 moves one
-item from answerable to unanswerable: the new bot's correct-refusal rate goes 62–69% → 64–71%, the
-baseline's 31–46% → 36–50%. Also noticed: the 12-month Jhamsikhel surcharge is NPR 5,500 (12 × 500 = 6,000);
-Ghatasthapana is called a normal day although it is Dashain's first day; support hours are Sun–Fri in the
-profile but Mon–Fri in kb/25; "10-digit phones" doesn't fit 9-digit landlines.
+- Fixes live in `label_corrections.json`; `conversations.jsonl` is untouched. Every score is reported both ways.
+- **Also noticed in the KB:**
+  - the 12-month Jhamsikhel surcharge is NPR 5,500, but 12 × 500 = 6,000
+  - Ghatasthapana is called a normal day, although it's Dashain's first day
+  - support hours are Sun–Fri in the profile but Mon–Fri in kb/25
+  - "10-digit phones" doesn't fit 9-digit landlines
 
-## 5. How the harness measures, and how far to trust it
+---
 
-- **Refusal:** a phrase list in three scripts. Hand labels agree 60/60 on baseline replies (written from
-  them, so optimistic) but only **55/60 on unseen new-bot replies**. It missed new phrasings, so three
-  phrases were generalised; both sets now agree 60/60.
-- **Groundedness:** (1) the strict number check above. (2) A gpt-4o judge lists each claim with a supporting
-  quote; code decides "grounded". Against 30 hand-labelled replies per bot, gpt-4o-mini agreed 20/30, so I
-  used gpt-4o: **25/30 (baseline), 27/30 (new)**, errors in both directions (`results/judge_validation.json`).
-  It flagged "I don't have that information" as a claim, punishing correct refusals; such sentences are
-  now filtered with the same refusal detector, for both bots.
-- **Scorer bugs** were found by checking numbers by hand: Devanagari digits counted as a wrong phone, and
-  recall dropped items where a wrong value was saved. Both were fixed and re-scored with `--rescore`.
-- With 7–14 items per field, one item moves a score by 7–14 points.
+## 5. How far to trust the harness
+
+| Measure | How | Validated |
+|---|---|---|
+| Lead P/R, script, latency, cost | Plain code; tokens from API metadata, prices from OpenAI's page | Checked by hand |
+| Refusal | Phrase list in 3 scripts | 60/60 on baseline replies (written from them); **55/60 on unseen new-bot replies**, then 3 phrases generalised (now 60/60) |
+| Prices in evidence | Strict number check | Flags 4 real invented prices in the baseline |
+| Groundedness | gpt-4o lists each claim with a supporting quote; code decides | Agrees with my hand labels **25/30 (baseline), 27/30 (new)**; gpt-4o-mini only 20/30 |
+
+- The judge counted "I don't have that information" as an unsupported claim, which punished correct
+  refusals. Those sentences are now skipped, using the same refusal detector, for both bots.
+- **Two scorer bugs**, found by checking numbers by hand, were fixed and re-scored with `--rescore`:
+  Devanagari digits counted as a wrong phone, and recall dropped items where a wrong value was saved.
+- **Small samples:** with 7–14 items per field, one item moves a score by 7–14 points.
+
+---
 
 ## 6. Where it breaks
 
 - **Tuned on the test set.** Word lists, spelling folds, name patterns and prompt fixes were made while
   looking at these 60 messages. With no held-out set, expect lower numbers on real traffic.
 - **c031:** search misses the age policy, so the bot wrongly says a 14-year-old can't join.
-- **Requests it should route but doesn't:** a double charge (c032) gets policy text, "give me 50%" (c055) gets
-  "we give no discounts" (false), and an angry customer (c020) gets an apology without escalation.
-- **Romanized replies** sometimes copy Devanagari times from Nepali documents (2–3 of 15).
-- **Cost is only 8% lower.** Four whole documents mean more input tokens than the baseline (1,613 vs 1,298
-  per message). The saving comes from output tokens (71 vs 187) and from dropping 3 calls.
-- Only the current message is searched (follow-ups like "and at Thamel?" can miss); lead values are never
-  overwritten (corrections are ignored); a friend's number written before the word "friend" is captured.
-- Seen in multi-turn use (`chat.py`), invisible to the test set (only 1 of 60 items has history): the saved
-  branch stays on the first one named even when interest moves to another, and the reply sometimes asks
-  again for details already in KNOWN DETAILS.
+- **Should route to a human but doesn't:**
+  - double charge (c032): gets policy text
+  - "give me 50%" (c055): gets "we give no discounts", which is false
+  - angry customer (c020): gets an apology, no escalation
+- **Romanized replies** sometimes copy Devanagari times from the Nepali documents (2–3 of 15).
+- **Cost is only 8% lower.** 4 whole documents mean more input tokens (1,613 vs 1,298 per message);
+  the saving comes from output tokens (71 vs 187) and dropping 3 calls.
+- **Lead and search limits:**
+  - only the current message is searched, so a follow-up like "and at Thamel?" can miss
+  - lead values are never overwritten, so corrections are ignored
+  - a friend's number written *before* the word "friend" is captured
+- **Seen only in multi-turn chat** (`chat.py`; the test set has 1 item with history): the saved branch stays
+  on the first one named, and the reply sometimes asks again for details it already has.
+
+---
 
 ## 7. With another week
 
