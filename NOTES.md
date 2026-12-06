@@ -4,8 +4,10 @@
 field in the test set with **no wrong values**, and makes up fewer answers. Everything except writing
 the reply is plain Python.
 
+To reproduce:
+
 ```bash
-python run_eval.py --bot new --runs 3        # also: --bot baseline, --rescore (no API calls)
+python run_eval.py --bot new --runs 3
 ```
 
 All numbers come from `results/*_scores.json`: the same harness and 60 messages for both bots, both on

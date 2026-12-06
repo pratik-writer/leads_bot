@@ -29,20 +29,22 @@ Per message: **1 AI call** (the baseline makes 4–5). Indexing: 0 AI calls.
 
 ## Setup
 
-Python 3.10+ and an OpenAI API key.
+Python 3.10+. Add your OpenAI key to `.env`.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env        # put OPENAI_API_KEY in .env (never commit it)
+cp .env.example .env
 ```
 
 ## Run the evaluation (the one command)
 
+New bot, then the original baseline:
+
 ```bash
-python run_eval.py --bot new --runs 3         # the new bot
-python run_eval.py --bot baseline --runs 3    # the original baseline.py, unchanged
+python run_eval.py --bot new --runs 3
+python run_eval.py --bot baseline --runs 3
 ```
 
 Each run prints a score table and saves to `results/`:
@@ -50,12 +52,12 @@ Each run prints a score table and saves to `results/`:
 - `<bot>_run<N>_outputs.jsonl`: every reply, captured lead, evidence shown and AI call (tokens per step)
 - `<bot>_scores.json`: all scores, under the original and the corrected labels
 
-Other options:
+Re-score without API calls, quick check, judge validation:
 
 ```bash
-python run_eval.py --bot new --runs 3 --rescore   # re-score saved outputs, no API calls
-python run_eval.py --bot new --limit 5            # quick check on 5 messages
-python run_eval.py --bot new --check-judge        # re-check the AI judge against hand labels
+python run_eval.py --bot new --runs 3 --rescore
+python run_eval.py --bot new --limit 5
+python run_eval.py --bot new --check-judge
 ```
 
 One run of the new bot takes about 2 minutes and costs about $0.02, plus about $0.34 for the AI judge on run 1.
